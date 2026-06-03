@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servidor Python</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --text-main: #f8fafc;
+        }
+        body, html {
+            margin: 0; padding: 0; height: 100%;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            overflow: hidden;
+            background: transparent;
+        }
+        #server-frame {
+            width: 100%; height: 100%; border: none;
+            display: none;
+            background: #0f172a; /* Fondo oscuro por defecto para la app python */
+        }
+        #status-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            padding: 20px;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 550px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        .pulse-anim {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #818cf8, #34d399);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        p {
+            font-size: 1.05rem;
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .code-block {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            color: #34d399;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: inline-block;
+        }
+        .btn-check {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            display: none;
+            margin: 0 auto;
+        }
+        .btn-check:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
+        }
+        .loading {
+            margin-top: 20px;
+            color: #818cf8;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(129, 140, 248, 0.3);
+            border-radius: 50%;
+            border-top-color: #818cf8;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="status-container">
+        <div class="glass-panel">
+            <div class="icon pulse-anim" id="status-icon">🔌</div>
+            <h1 id="status-title">Conectando al Servidor Python...</h1>
+            <p id="status-desc">Verificando si el servidor backend de sensores y la IA están en ejecución en el puerto 5000.</p>
+            
+            <button class="btn-check" id="btn-check" onclick="checkServer()">Reintentar Conexión</button>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <span>Estableciendo conexión...</span>
+            </div>
+        </div>
+    </div>
+
+    <iframe id="server-frame" title="Servidor Python"></iframe>
+
+    <script>
+        const SERVER_URL = 'http://localhost:5000';
+        const frame = document.getElementById('server-frame');
+        const statusContainer = document.getElementById('status-container');
+        const title = document.getElementById('status-title');
+        const desc = document.getElementById('status-desc');
+        const icon = document.getElementById('status-icon');
+        const btn = document.getElementById('btn-check');
+        const loading = document.getElementById('loading');
+
+        function showOffline() {
+            title.textContent = "Servidor Python Inactivo";
+            desc.innerHTML = "No se pudo conectar con el backend.<br>Para utilizar esta funcionalidad, debe iniciar el servidor local.<br><br>Vaya a la carpeta raíz del proyecto y haga doble clic en el archivo:<br><div class='code-block'>iniciar_servidor.bat</div>";
+            title.style.background = "linear-gradient(to right, #f87171, #fbbf24)";
+            title.style.webkitBackgroundClip = "text";
+            icon.textContent = "⚠️";
+            icon.classList.remove('pulse-anim');
+            btn.style.display = "inline-block";
+            loading.style.display = "none";
+        }
+
+        function checkServer() {
+            btn.style.display = "none";
+            loading.style.display = "flex";
+            title.textContent = "Conectando al Servidor Python...";
+            desc.innerHTML = "Verificando si el servidor backend de sensores y la IA están en ejecución en el puerto 5000.";
+            title.style.background = "linear-gradient(to right, #818cf8, #34d399)";
+            title.style.webkitBackgroundClip = "text";
+            icon.textContent = "🔌";
+            icon.classList.add('pulse-anim');
+            
+            // Esperar un poco para mostrar la animación antes de intentar
+            setTimeout(() => {
+                fetch(SERVER_URL, { mode: 'no-cors' })
+                    .then(() => {
+                        // Si no hay error de red, asumimos que está corriendo
+                        statusContainer.style.display = "none";
+                        frame.src = SERVER_URL;
+                        frame.style.display = "block";
+                    })
+                    .catch(() => {
+                        showOffline();
+                    });
+            }, 800);
+        }
+
+        // Iniciar el chequeo al cargar la página
+        window.addEventListener('load', checkServer);
+    </script>
+</body>
+</html>

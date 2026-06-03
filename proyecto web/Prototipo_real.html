@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prototipo Real - AgroTech Innovate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border: rgba(255,255,255,0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(rgba(15,23,42,0.88), rgba(15,23,42,0.88)), url('logo/fondo.avif');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            color: var(--text-main); line-height: 1.7; padding: 50px 24px 60px;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 {
+            font-size: 2.8rem; font-weight: 800; text-align: center;
+            background: linear-gradient(to right, #818cf8, #34d399);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        .subtitle { text-align: center; color: var(--text-dim); margin-bottom: 50px; }
+        .card {
+            background: var(--card-bg); backdrop-filter: blur(16px);
+            border: 1px solid var(--border); border-radius: 20px; padding: 32px; margin-bottom: 24px;
+        }
+        .section-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 18px; color: var(--text-main); }
+        p { color: var(--text-dim); font-size: 0.97rem; margin-bottom: 12px; }
+
+        .video-wrapper {
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #000;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+        }
+        .video-wrapper video {
+            width: 100%;
+            display: block;
+            max-height: 480px;
+            object-fit: contain;
+        }
+
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        .feature-item {
+            background: rgba(34,197,94,0.06);
+            border: 1px solid rgba(34,197,94,0.15);
+            border-radius: 14px;
+            padding: 22px;
+            transition: transform 0.3s ease;
+        }
+        .feature-item:hover { transform: translateY(-4px); }
+        .feature-icon { font-size: 1.8rem; margin-bottom: 10px; }
+        .feature-title { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
+        .feature-desc { font-size: 0.82rem; color: var(--text-dim); }
+    </style>
+    <script>
+        if (window.top === window.self) {
+            window.location.href = 'index.html?page=' + window.location.pathname.split('/').pop();
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Prototipo Real</h1>
+        <p class="subtitle">Implementación física del sistema AgroTech Innovate con todos los componentes integrados.</p>
+
+        <div class="video-wrapper">
+            <video controls poster="">
+                <source src="video/video.mp4" type="video/mp4">
+                Tu navegador no soporta la reproducción de video.
+            </video>
+        </div>
+
+        <div class="card">
+            <div class="section-title">Características del Prototipo</div>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">Alimentación Dual</div>
+                    <div class="feature-desc">Fuente 5V USB-C y batería LiPo 3.7V con carga solar opcional.</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📡</div>
+                    <div class="feature-title">Conectividad WiFi</div>
+                    <div class="feature-desc">Transmisión de datos vía WiFi 2.4GHz al servidor local y remoto.</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🌱</div>
+                    <div class="feature-title">Sensores de Campo</div>
+                    <div class="feature-desc">Sonda RS485 7-en-1 insertada directamente en el suelo del cultivo.</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🛡️</div>
+                    <div class="feature-title">Carcasa Resistente</div>
+                    <div class="feature-desc">Enclosure impreso en PETG con protección IP54 contra polvo y salpicaduras.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="section-title">Descripción del Ensamblaje</div>
+            <p>El prototipo físico integra todos los sensores en una carcasa impresa en 3D. El ESP32 está montado sobre una PCB personalizada que centraliza las conexiones. Los sensores ambientales (BME280 y BH1750) están expuestos al exterior a través de una rejilla de ventilación, mientras que el sensor de lluvia se ubica en la parte superior de la carcasa. La sonda RS485 7-en-1 se conecta mediante cable blindado de 2 metros para su inserción en el suelo.</p>
+        </div>
+    </div>
+</body>
+</html>

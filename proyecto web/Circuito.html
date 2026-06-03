@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circuito - AgroTech Innovate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --accent: #22c55e;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border: rgba(255,255,255,0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(rgba(15,23,42,0.88), rgba(15,23,42,0.88)), url('logo/fondo.avif');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            color: var(--text-main); line-height: 1.7; padding: 50px 24px 60px;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 {
+            font-size: 2.8rem; font-weight: 800; text-align: center;
+            background: linear-gradient(to right, #818cf8, #34d399);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        .subtitle { text-align: center; color: var(--text-dim); margin-bottom: 50px; }
+        .card {
+            background: var(--card-bg); backdrop-filter: blur(16px);
+            border: 1px solid var(--border); border-radius: 20px; padding: 32px; margin-bottom: 24px;
+        }
+        .section-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 18px; color: var(--text-main); }
+        .connection-table { width: 100%; border-collapse: collapse; }
+        .connection-table th {
+            text-align: left; padding: 10px 14px; font-size: 0.75rem;
+            text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim);
+            border-bottom: 1px solid var(--border);
+        }
+        .connection-table td { padding: 12px 14px; font-size: 0.9rem; color: var(--text-dim); border-bottom: 1px solid rgba(255,255,255,0.04); }
+        .connection-table tr:hover td { background: rgba(255,255,255,0.02); }
+        .pin-badge {
+            display: inline-block; padding: 3px 10px; border-radius: 6px;
+            font-size: 0.78rem; font-weight: 600; font-family: monospace;
+        }
+        .pin-i2c { background: rgba(99,102,241,0.15); color: #a5b4fc; }
+        .pin-uart { background: rgba(251,191,36,0.15); color: #fbbf24; }
+        .pin-1w  { background: rgba(52,211,153,0.15); color: #34d399; }
+        .pin-adc { background: rgba(249,115,22,0.15); color: #fb923c; }
+        .pin-rs  { background: rgba(244,114,182,0.15); color: #f472b6; }
+        .pin-pwr { background: rgba(148,163,184,0.15); color: #94a3b8; }
+        .note { font-size: 0.85rem; color: var(--text-dim); margin-top: 16px; padding: 14px 18px; background: rgba(99,102,241,0.08); border-left: 3px solid var(--primary); border-radius: 0 8px 8px 0; }
+    </style>
+    <script>
+        if (window.top === window.self) {
+            window.location.href = 'index.html?page=' + window.location.pathname.split('/').pop();
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Diagrama de Circuito</h1>
+        <p class="subtitle">Conexiones entre el ESP32 y los sensores del sistema AgroTech.</p>
+
+        <div class="card">
+            <div class="section-title">Tabla de Conexiones — ESP32</div>
+            <table class="connection-table">
+                <thead>
+                    <tr>
+                        <th>Sensor / Módulo</th>
+                        <th>Pin ESP32</th>
+                        <th>Protocolo</th>
+                        <th>Función</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>BME280</td>
+                        <td><span class="pin-badge pin-i2c">SDA 21 / SCL 22</span></td>
+                        <td>I²C</td>
+                        <td>Temperatura, Humedad, Presión</td>
+                    </tr>
+                    <tr>
+                        <td>BH1750</td>
+                        <td><span class="pin-badge pin-i2c">SDA 21 / SCL 22</span></td>
+                        <td>I²C</td>
+                        <td>Intensidad lumínica (Lux)</td>
+                    </tr>
+                    <tr>
+                        <td>DS18B20</td>
+                        <td><span class="pin-badge pin-1w">GPIO 4</span></td>
+                        <td>1-Wire</td>
+                        <td>Temperatura de suelo / líquido</td>
+                    </tr>
+                    <tr>
+                        <td>MAX3485 (RS485)</td>
+                        <td><span class="pin-badge pin-uart">TX2 17 / RX2 16</span></td>
+                        <td>UART → RS485</td>
+                        <td>Comunicación industrial</td>
+                    </tr>
+                    <tr>
+                        <td>Sensor RS485 7-en-1</td>
+                        <td><span class="pin-badge pin-rs">A / B (MAX3485)</span></td>
+                        <td>Modbus RTU</td>
+                        <td>NPK, pH, EC, Humedad suelo</td>
+                    </tr>
+                    <tr>
+                        <td>Sensor de Lluvia</td>
+                        <td><span class="pin-badge pin-adc">GPIO 34 (ADC)</span></td>
+                        <td>Analógico</td>
+                        <td>Detección de precipitación</td>
+                    </tr>
+                    <tr>
+                        <td>Alimentación</td>
+                        <td><span class="pin-badge pin-pwr">3.3V / 5V / GND</span></td>
+                        <td>—</td>
+                        <td>Fuente de alimentación</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="note">Nota: Los sensores BME280 y BH1750 comparten el bus I²C con direcciones diferentes (0x76 y 0x23 respectivamente). Se requiere resistencia pull-up de 4.7kΩ en las líneas SDA y SCL.</p>
+        </div>
+
+        <div class="card">
+            <div class="section-title">Descripción del Circuito</div>
+            <p style="color: var(--text-dim); font-size: 0.97rem;">El ESP32 actúa como unidad central de procesamiento. Los sensores ambientales (BME280 y BH1750) se comunican mediante el protocolo I²C, compartiendo el mismo bus. El DS18B20 utiliza el protocolo 1-Wire con una resistencia pull-up de 4.7kΩ. Para los sensores industriales de suelo, se emplea el módulo MAX3485 como transceptor RS485, conectado al puerto UART2 del ESP32, permitiendo comunicación Modbus RTU con el sensor 7-en-1. El sensor de lluvia entrega una señal analógica leída por el ADC interno del ESP32.</p>
+        </div>
+    </div>
+</body>
+</html>

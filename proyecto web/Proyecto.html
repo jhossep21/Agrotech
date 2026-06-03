@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto - AgroTech Innovate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --accent: #22c55e;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image:
+                linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)),
+                url('logo/fondo.avif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 50px 24px 60px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            color: #a5b4fc;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #818cf8, #34d399);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+        }
+
+        .card p {
+            color: var(--text-dim);
+            font-size: 1rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 24px;
+            text-align: center;
+            backdrop-filter: blur(16px);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        .stat-card .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .stat-card .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #818cf8, #34d399);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-card .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-top: 6px;
+        }
+
+        .objective-list {
+            list-style: none;
+        }
+
+        .objective-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-dim);
+            font-size: 0.97rem;
+        }
+
+        .objective-list li:last-child {
+            border-bottom: none;
+        }
+
+        .objective-list li .check {
+            width: 22px;
+            height: 22px;
+            background: rgba(34, 197, 94, 0.15);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: #4ade80;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .tech-tag {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 8px;
+            font-size: 0.8rem;
+            color: #a5b4fc;
+            font-weight: 500;
+            margin: 4px;
+        }
+
+        .links-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .mini-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 0 !important;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .mini-link:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: rgba(99, 102, 241, 0.3);
+            color: #a5b4fc;
+            transform: translateY(-2px);
+        }
+
+        .infographic-section {
+            margin: 40px 0 20px;
+            perspective: 1000px;
+            width: 100%;
+        }
+
+        .infographic-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 24px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .infographic-container:hover {
+            transform: translateY(-10px) rotateX(1deg);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 40px 100px rgba(99, 102, 241, 0.15);
+        }
+
+        .infographic-container::before {
+            content: '🔍 Clic para ampliar';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(99, 102, 241, 0.2);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            color: #a5b4fc;
+            font-weight: 600;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .infographic-container:hover::before {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .infographic-img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            border-radius: 18px;
+            transition: transform 0.8s ease;
+            display: block;
+            object-fit: contain;
+        }
+
+        .infographic-container:hover .infographic-img {
+            transform: scale(1.01);
+        }
+
+        /* Fullscreen Overlay Logic */
+        #infographic-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 10000;
+            cursor: zoom-out;
+            padding: 40px;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        #infographic-overlay img {
+            max-width: 95%;
+            max-height: 95vh;
+            border-radius: 20px;
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.6);
+            transform: scale(0.9);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #infographic-overlay.active {
+            display: flex;
+        }
+
+        #infographic-overlay.active img {
+            transform: scale(1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script>
+        if (window.top === window.self) {
+            window.location.href = 'index.html?page=' + window.location.pathname.split('/').pop();
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="page-header">
+            <div class="badge">Proyecto Escolar 2026</div>
+            <h1>AgroTech Innovate</h1>
+            <p class="subtitle">Sistema de monitoreo agrícola inteligente basado en IoT, Inteligencia Artificial y
+                Digital Twin para la agricultura de precisión.</p>
+            <div class="links-container">
+                <a href="documento/estado del arte.pdf" target="_blank" class="mini-link">
+                    <span>📄 Estado del Arte 1</span>
+                </a>
+                <a href="documento/estado del arte2.pdf" target="_blank" class="mini-link">
+                    <span>📄 Estado del Arte 2</span>
+                </a>
+                <button id="proyectoAudioBtn" class="mini-link" style="border: 1px solid rgba(99, 102, 241, 0.5); cursor: pointer; background: rgba(99, 102, 241, 0.1); font-family: 'Inter', sans-serif;">
+                    <span id="proyectoAudioIcon">▶️</span>
+                    <span id="proyectoAudioText">Reproducir Audio</span>
+                </button>
+            </div>
+            
+            <audio id="proyectoAudio" src="sonido/proyecto.wav" loop style="display: none;"></audio>
+
+            <!-- Interactive Image Section -->
+            <div class="infographic-section">
+                <div class="infographic-container" onclick="openInfographic()">
+                    <img src="imagen/inver.png" alt="Visualización del Proyecto" class="infographic-img">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Resumen del Proyecto</div>
+            <div class="card">
+                <p>AgroTech Innovate es un sistema de monitoreo ambiental y de suelo diseñado para optimizar la
+                    producción agrícola mediante el uso de sensores IoT conectados a un microcontrolador ESP32. Los
+                    datos recopilados son enviados a un servidor, almacenados en una base de datos y visualizados en
+                    tiempo real a través de gráficos interactivos. El proyecto integra un gemelo digital (Digital Twin)
+                    que replica el estado del cultivo en un entorno virtual, permitiendo simulaciones predictivas y toma
+                    de decisiones basada en datos.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Estadísticas Clave</div>
+            <div class="grid-3">
+                <div class="stat-card">
+                    <div class="stat-icon">📡</div>
+                    <div class="stat-value">7</div>
+                    <div class="stat-label">Sensores integrados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-value">ESP32</div>
+                    <div class="stat-label">Microcontrolador</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🌱</div>
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Agricultura de precisión</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Objetivos del Proyecto</div>
+            <div class="card">
+                <ul class="objective-list">
+                    <li>
+                        <span class="check">✓</span>
+                        Diseñar e implementar un sistema de sensores para monitorear temperatura, humedad, presión, luz
+                        y parámetros del suelo (NPK, pH, EC).
+                    </li>
+                    <li>
+                        <span class="check">✓</span>
+                        Desarrollar un firmware para ESP32 que procese y transmita datos de sensores vía WiFi a un
+                        servidor local y remoto.
+                    </li>
+                    <li>
+                        <span class="check">✓</span>
+                        Crear una base de datos para almacenar lecturas históricas y generar gráficos de tendencias en
+                        tiempo real.
+                    </li>
+                    <li>
+                        <span class="check">✓</span>
+                        Implementar un gemelo digital que simule el estado del cultivo y permita predicciones basadas en
+                        los datos recopilados.
+                    </li>
+                    <li>
+                        <span class="check">✓</span>
+                        Integrar inteligencia artificial para analizar patrones y generar recomendaciones de riego y
+                        fertilización.
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Tecnologías Utilizadas</div>
+            <div class="grid-2">
+                <div class="card">
+                    <p style="font-weight:600; color: var(--text-main); margin-bottom:14px;">Hardware</p>
+                    <div>
+                        <span class="tech-tag">ESP32</span>
+                        <span class="tech-tag">BME280</span>
+                        <span class="tech-tag">DS18B20</span>
+                        <span class="tech-tag">BH1750</span>
+                        <span class="tech-tag">RS485 7-en-1</span>
+                        <span class="tech-tag">MAX3485</span>
+                        <span class="tech-tag">Sensor de Lluvia</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <p style="font-weight:600; color: var(--text-main); margin-bottom:14px;">Software</p>
+                    <div>
+                        <span class="tech-tag">Arduino IDE</span>
+                        <span class="tech-tag">Node-RED</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">Grafana</span>
+                        <span class="tech-tag">MQTT</span>
+                        <span class="tech-tag">HTML/CSS/JS</span>
+                        <span class="tech-tag">Gemini AI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Infografía y Concepto</div>
+            <div class="grid-2">
+                <div class="infographic-container" style="padding: 10px;" onclick="openInfographic('image/infograma.png')">
+                    <img src="image/infograma.png" alt="Infografía" class="infographic-img">
+                </div>
+                <div class="infographic-container" style="padding: 10px;" onclick="openInfographic('image/imagen4.png')">
+                    <img src="image/imagen4.png" alt="Concepto" class="infographic-img">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Objetivos Específicos</div>
+            <div class="grid-3">
+                <div class="infographic-container" style="padding: 10px;" onclick="openInfographic('image/geminis1.png')">
+                    <img src="image/geminis1.png" alt="Geminis 1" class="infographic-img">
+                </div>
+                <div class="infographic-container" style="padding: 10px;" onclick="openInfographic('image/geminis2.png')">
+                    <img src="image/geminis2.png" alt="Geminis 2" class="infographic-img">
+                </div>
+                <div class="infographic-container" style="padding: 10px;" onclick="openInfographic('image/geminis3.png')">
+                    <img src="image/geminis3.png" alt="Geminis 3" class="infographic-img">
+                </div>
+                <div class="infographic-container" style="padding: 10px;" onclick="openInfographic('image/geminis4.png')">
+                    <img src="image/geminis4.png" alt="Geminis 4" class="infographic-img">
+                </div>
+                <div class="infographic-container" style="padding: 10px;" onclick="openInfographic('image/geminis5.png')">
+                    <img src="image/geminis5.png" alt="Geminis 5" class="infographic-img">
+                </div>
+                <div class="infographic-container" style="padding: 10px;" onclick="openInfographic('image/geminis6.png')">
+                    <img src="image/geminis6.png" alt="Geminis 6" class="infographic-img">
+                </div>
+                <div class="infographic-container" style="padding: 10px;" onclick="openInfographic('image/geminis7.png')">
+                    <img src="image/geminis7.png" alt="Geminis 7" class="infographic-img">
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Overlay for Fullscreen Image -->
+    <div id="infographic-overlay" onclick="closeInfographic()">
+        <img src="imagen/inver.png" alt="Imagen Ampliada">
+    </div>
+
+    <script>
+        function openInfographic(src) {
+            const overlayImg = document.querySelector('#infographic-overlay img');
+            if (src) {
+                overlayImg.src = src;
+            } else {
+                overlayImg.src = 'imagen/inver.png';
+            }
+            document.getElementById('infographic-overlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeInfographic() {
+            document.getElementById('infographic-overlay').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeInfographic();
+        });
+
+        // Audio controls for proyecto.wav
+        const proyectoAudio = document.getElementById('proyectoAudio');
+        const proyectoAudioBtn = document.getElementById('proyectoAudioBtn');
+        const proyectoAudioIcon = document.getElementById('proyectoAudioIcon');
+        const proyectoAudioText = document.getElementById('proyectoAudioText');
+
+        const updateProyectoAudioUI = () => {
+            if (proyectoAudio.paused) {
+                proyectoAudioIcon.textContent = '▶️';
+                proyectoAudioText.textContent = 'Reproducir Audio';
+            } else {
+                proyectoAudioIcon.textContent = '⏸️';
+                proyectoAudioText.textContent = 'Pausar Audio';
+            }
+        };
+
+        proyectoAudioBtn.addEventListener('click', () => {
+            if (proyectoAudio.paused) {
+                proyectoAudio.play().catch(err => console.log("Error al reproducir: ", err));
+            } else {
+                proyectoAudio.pause();
+            }
+        });
+
+        proyectoAudio.addEventListener('play', updateProyectoAudioUI);
+        proyectoAudio.addEventListener('pause', updateProyectoAudioUI);
+    </script>
+</body>
+
+</html>

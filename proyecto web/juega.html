@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juega - Robot Runner</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #081110; /* Consistent dark background */
+            color: #ecf0f1; /* Consistent white text */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        h1 {
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        iframe {
+            width: 95%;
+            height: 85%;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+        }
+    </style>
+
+<script>
+    if (window.top === window.self) {
+        window.location.href = 'index.html?page=' + window.location.pathname.split('/').pop();
+    }
+</script>
+</head>
+<body>
+    <h1>¡A Jugar!</h1>
+    <iframe src="https://html5.gamedistribution.com/3ffc5c0944f54f06afb212ca7d80bb00/" frameborder="0" allowfullscreen="true" scrolling="no"></iframe>
+</body>
+</html>

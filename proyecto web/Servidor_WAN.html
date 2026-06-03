@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servidor WAN - AgroTech Innovate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border: rgba(255,255,255,0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(rgba(15,23,42,0.88), rgba(15,23,42,0.88)), url('logo/fondo.avif');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            color: var(--text-main); line-height: 1.7; padding: 50px 24px 60px;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 {
+            font-size: 2.8rem; font-weight: 800; text-align: center;
+            background: linear-gradient(to right, #818cf8, #34d399);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        .subtitle { text-align: center; color: var(--text-dim); margin-bottom: 50px; }
+        .card {
+            background: var(--card-bg); backdrop-filter: blur(16px);
+            border: 1px solid var(--border); border-radius: 20px; padding: 32px; margin-bottom: 24px;
+        }
+        .section-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 18px; color: var(--text-main); }
+        p { color: var(--text-dim); font-size: 0.97rem; margin-bottom: 12px; }
+
+        .arch-flow {
+            display: flex; flex-direction: column; gap: 0;
+        }
+        .arch-row {
+            display: flex; align-items: center; gap: 0; flex-wrap: wrap; justify-content: center;
+            margin: 8px 0;
+        }
+        .arch-node {
+            display: flex; flex-direction: column; align-items: center; gap: 6px;
+            padding: 16px 18px; border-radius: 14px; min-width: 120px; text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .arch-node:hover { transform: translateY(-3px); }
+        .arch-node.local { background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.2); }
+        .arch-node.cloud { background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.2); }
+        .arch-node.user  { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.2); }
+        .arch-node .icon { font-size: 1.8rem; }
+        .arch-node .name { font-size: 0.82rem; font-weight: 600; color: var(--text-main); }
+        .arch-node .sub  { font-size: 0.68rem; color: var(--text-dim); }
+        .arch-arrow { font-size: 1.2rem; color: var(--text-dim); padding: 0 10px; }
+
+        .cloud-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+        .cloud-item {
+            background: rgba(56,189,248,0.06); border: 1px solid rgba(56,189,248,0.15);
+            border-radius: 14px; padding: 20px;
+        }
+        .cloud-icon { font-size: 1.6rem; margin-bottom: 10px; }
+        .cloud-name { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-bottom: 4px; }
+        .cloud-desc { font-size: 0.8rem; color: var(--text-dim); }
+
+        .security-list { list-style: none; }
+        .security-list li {
+            display: flex; gap: 12px; padding: 12px 0;
+            border-bottom: 1px solid var(--border); color: var(--text-dim); font-size: 0.9rem;
+        }
+        .security-list li:last-child { border-bottom: none; }
+        .sec-icon { font-size: 1.1rem; flex-shrink: 0; }
+    </style>
+    <script>
+        if (window.top === window.self) {
+            window.location.href = 'index.html?page=' + window.location.pathname.split('/').pop();
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Servidor WAN</h1>
+        <p class="subtitle">Acceso remoto y conectividad en la nube para monitoreo desde cualquier lugar del mundo.</p>
+
+        <div class="card">
+            <div class="section-title">Arquitectura de Acceso Remoto</div>
+            <div class="arch-flow">
+                <div class="arch-row">
+                    <div class="arch-node local">
+                        <div class="icon">📡</div>
+                        <div class="name">ESP32 + Sensores</div>
+                        <div class="sub">Red Local</div>
+                    </div>
+                    <div class="arch-arrow">→</div>
+                    <div class="arch-node local">
+                        <div class="icon">🖥️</div>
+                        <div class="name">Servidor LAN</div>
+                        <div class="sub">Raspberry Pi 4</div>
+                    </div>
+                    <div class="arch-arrow">→</div>
+                    <div class="arch-node cloud">
+                        <div class="icon">🔒</div>
+                        <div class="name">Ngrok / Tunnel</div>
+                        <div class="sub">HTTPS Seguro</div>
+                    </div>
+                    <div class="arch-arrow">→</div>
+                    <div class="arch-node cloud">
+                        <div class="icon">☁️</div>
+                        <div class="name">Internet</div>
+                        <div class="sub">WAN</div>
+                    </div>
+                    <div class="arch-arrow">→</div>
+                    <div class="arch-node user">
+                        <div class="icon">📱</div>
+                        <div class="name">Usuario Remoto</div>
+                        <div class="sub">Cualquier dispositivo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="section-title">Servicios en la Nube</div>
+            <div class="cloud-grid">
+                <div class="cloud-item">
+                    <div class="cloud-icon">🔗</div>
+                    <div class="cloud-name">Ngrok Tunnel</div>
+                    <div class="cloud-desc">Túnel seguro HTTPS para exponer el servidor local a Internet sin IP pública fija.</div>
+                </div>
+                <div class="cloud-item">
+                    <div class="cloud-icon">🤖</div>
+                    <div class="cloud-name">Gemini AI API</div>
+                    <div class="cloud-desc">Análisis inteligente de datos agrícolas y generación de recomendaciones con IA.</div>
+                </div>
+                <div class="cloud-item">
+                    <div class="cloud-icon">📧</div>
+                    <div class="cloud-name">Alertas Email</div>
+                    <div class="cloud-desc">Notificaciones automáticas cuando los parámetros superan umbrales críticos.</div>
+                </div>
+                <div class="cloud-item">
+                    <div class="cloud-icon">💾</div>
+                    <div class="cloud-name">Backup Nube</div>
+                    <div class="cloud-desc">Respaldo automático de la base de datos en Google Drive cada 24 horas.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="section-title">Medidas de Seguridad</div>
+            <ul class="security-list">
+                <li><span class="sec-icon">🔐</span> Cifrado HTTPS/TLS para todas las comunicaciones remotas.</li>
+                <li><span class="sec-icon">🔑</span> Autenticación por token JWT para el acceso al dashboard remoto.</li>
+                <li><span class="sec-icon">🛡️</span> Firewall configurado para permitir solo puertos necesarios (80, 443, 1883).</li>
+                <li><span class="sec-icon">📝</span> Registro de accesos y auditoría de todas las conexiones entrantes.</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

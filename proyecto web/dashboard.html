@@ -1,0 +1,397 @@
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
+.dash{background:#12112A;min-height:600px;padding:0;display:grid;grid-template-columns:200px 1fr;color:#fff;border-radius:12px;overflow:hidden}
+.sidebar{background:#0E0D22;padding:20px 16px;display:flex;flex-direction:column;gap:6px;border-right:1px solid rgba(255,255,255,0.05)}
+.sidebar-title{font-size:15px;font-weight:600;color:#fff;margin-bottom:12px;letter-spacing:.5px}
+.nav-section{font-size:10px;color:#7C6FCD;font-weight:600;letter-spacing:1.5px;margin:14px 0 6px;display:flex;align-items:center;gap:6px}
+.nav-section i{font-size:13px}
+.nav-item{font-size:12px;color:rgba(255,255,255,0.5);padding:6px 10px;border-radius:6px;cursor:pointer;transition:.2s}
+.nav-item:hover{color:#fff;background:rgba(255,255,255,0.05)}
+.nav-item.active{color:#fff;background:rgba(124,111,205,0.25);border-left:3px solid #7C6FCD;padding-left:7px}
+.badge-new{background:#E54D7B;color:#fff;font-size:9px;padding:2px 6px;border-radius:10px;margin-left:auto}
+.badge-ok{background:rgba(0,210,150,0.2);color:#00D296;font-size:9px;padding:2px 7px;border-radius:10px;margin-left:auto}
+.dl-btn{margin-top:auto;background:linear-gradient(90deg,#7C6FCD,#E54D7B);border:none;color:#fff;padding:10px;border-radius:8px;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.main{padding:16px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.top-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.hero-card{border-radius:10px;padding:14px 16px;position:relative;overflow:hidden}
+.hero-card.purple{background:linear-gradient(135deg,#7C3FCD,#A855F7)}
+.hero-card.cyan{background:linear-gradient(135deg,#06B6D4,#3B82F6)}
+.hero-card-label{font-size:10px;color:rgba(255,255,255,0.8);margin-bottom:8px;font-weight:500;letter-spacing:.5px}
+.hero-val{font-size:28px;font-weight:700;color:#fff;line-height:1}
+.hero-val span{font-size:13px;font-weight:400;opacity:.85;margin-left:2px}
+.mini-cards{display:flex;flex-direction:column;gap:8px}
+.mini-card{background:#1A1932;border-radius:8px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,0.06)}
+.mini-card-left{display:flex;align-items:center;gap:8px}
+.mini-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.mi-pink{background:rgba(229,77,123,0.2);color:#E54D7B}
+.mi-cyan{background:rgba(6,182,212,0.2);color:#06B6D4}
+.mi-green{background:rgba(0,210,150,0.2);color:#00D296}
+.mi-amber{background:rgba(251,191,36,0.2);color:#FBBF24}
+.mini-card-label{font-size:11px;color:rgba(255,255,255,.6)}
+.mini-card-val{font-size:14px;font-weight:600;color:#fff}
+.pct{font-size:11px;padding:2px 7px;border-radius:10px;font-weight:600}
+.pct-up{background:rgba(0,210,150,0.15);color:#00D296}
+.pct-down{background:rgba(229,77,123,0.15);color:#E54D7B}
+.mid-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card-dark{background:#1A1932;border-radius:10px;padding:14px;border:1px solid rgba(255,255,255,0.06)}
+.card-title{font-size:12px;font-weight:600;color:rgba(255,255,255,.85);margin-bottom:10px;letter-spacing:.3px}
+.bot-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.npk-inner{display:flex;flex-direction:column;gap:6px}
+.npk-row{display:flex;align-items:center;gap:8px}
+.npk-letter{font-size:13px;font-weight:700;width:16px}
+.nl-n{color:#00D296}.nl-p{color:#FBBF24}.nl-k{color:#E54D7B}
+.npk-bar-bg{flex:1;height:6px;background:rgba(255,255,255,0.08);border-radius:3px}
+.npk-bar{height:6px;border-radius:3px}
+.npk-val{font-size:11px;color:rgba(255,255,255,.7);min-width:45px;text-align:right}
+.aqi-row{display:flex;align-items:center;gap:12px;margin-top:4px}
+.aqi-ring-wrap{position:relative;width:70px;height:70px;flex-shrink:0}
+.aqi-ring-wrap svg{position:absolute;top:0;left:0}
+.aqi-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.aqi-num{font-size:18px;font-weight:700;color:#fff}
+.aqi-lbl{font-size:9px;color:rgba(255,255,255,.5)}
+.aqi-info h4{font-size:12px;font-weight:600;margin-bottom:4px}
+.aqi-info p{font-size:11px;color:rgba(255,255,255,.5);line-height:1.4}
+.gauge-list{display:flex;flex-direction:column;gap:7px}
+.gauge-item-label{display:flex;justify-content:space-between;margin-bottom:2px}
+.gauge-item-name{font-size:11px;color:rgba(255,255,255,.6)}
+.gauge-item-val{font-size:11px;color:#fff;font-weight:500}
+.gauge-bg{height:5px;background:rgba(255,255,255,0.08);border-radius:3px}
+.gauge-fill{height:5px;border-radius:3px;transition:width .5s}
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.footer-bar{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 10px;font-size:11px;color:rgba(255,255,255,.4)}
+.team-chips{display:flex;gap:6px}
+.chip{background:rgba(124,111,205,0.2);color:#A78BFA;font-size:10px;padding:3px 10px;border-radius:20px;font-weight:500}
+</style>
+
+<h2 style="position:absolute;left:-9999px">Dashboard de monitoreo agrícola modo oscuro con sensores en tiempo real</h2>
+
+<div class="dash">
+  <div class="sidebar">
+    <div class="sidebar-title"><i class="ti ti-plant-2" aria-hidden="true"></i> AgroTech</div>
+    <div class="nav-section"><i class="ti ti-user" aria-hidden="true"></i> PERFIL</div>
+    <div class="nav-item">Configuración</div>
+    <div class="nav-section"><i class="ti ti-chart-bar" aria-hidden="true"></i> REPORTES</div>
+    <div class="nav-item active">Gráficas</div>
+    <div class="nav-item">Histórico</div>
+    <div class="nav-section"><i class="ti ti-cpu" aria-hidden="true"></i> SENSORES</div>
+    <div class="nav-item" style="display:flex;align-items:center">Temperatura <span class="badge-ok">ON</span></div>
+    <div class="nav-item" style="display:flex;align-items:center">Humedad <span class="badge-ok">ON</span></div>
+    <div class="nav-item" style="display:flex;align-items:center">EC / pH <span class="badge-ok">ON</span></div>
+    <div class="nav-item" style="display:flex;align-items:center">NPK <span class="badge-new">!</span></div>
+    <div class="nav-item">Riego</div>
+    <div class="nav-item">Luz / Presión</div>
+    <div class="nav-section"><i class="ti ti-users" aria-hidden="true"></i> EQUIPO</div>
+    <div class="nav-item">Jhossep</div>
+    <div class="nav-item">Juan José</div>
+    <div class="nav-item">Alexis</div>
+    <button class="dl-btn" style="margin-top:16px"><i class="ti ti-download" aria-hidden="true"></i> Descargar reporte</button>
+  </div>
+
+  <div style="display:flex;flex-direction:column">
+    <div class="main">
+      <div class="top-row">
+        <div class="hero-card purple">
+          <div class="hero-card-label">TEMPERATURA</div>
+          <div class="hero-val" id="hv-temp">—<span>°C</span></div>
+          <div style="font-size:10px;color:rgba(255,255,255,.65);margin-top:6px">Humedad aire: <span id="hv-huma" style="color:#fff;font-weight:600">—</span>%</div>
+        </div>
+        <div class="hero-card cyan">
+          <div class="hero-card-label">HUMEDAD DEL SUELO</div>
+          <div class="hero-val" id="hv-hums">—<span>%</span></div>
+          <div style="font-size:10px;color:rgba(255,255,255,.65);margin-top:6px">Nivel riego: <span id="hv-riego" style="color:#fff;font-weight:600">—</span>%</div>
+        </div>
+        <div class="mini-cards">
+          <div class="mini-card">
+            <div class="mini-card-left">
+              <div class="mini-icon mi-pink"><i class="ti ti-bolt" aria-hidden="true"></i></div>
+              <div><div class="mini-card-label">EC</div><div class="mini-card-val" id="mv-ec">—</div></div>
+            </div>
+            <span class="pct pct-up" id="ec-badge">mS/cm</span>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-left">
+              <div class="mini-icon mi-cyan"><i class="ti ti-flask" aria-hidden="true"></i></div>
+              <div><div class="mini-card-label">pH</div><div class="mini-card-val" id="mv-ph">—</div></div>
+            </div>
+            <span class="pct" id="ph-badge" style="background:rgba(124,111,205,0.15);color:#A78BFA">neutro</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mid-row">
+        <div class="card-dark">
+          <div class="card-title" id="chartTitle"><i class="ti ti-chart-line" aria-hidden="true" style="color:#7C6FCD;margin-right:5px"></i> Temperatura &amp; Humedad suelo — tendencia</div>
+          <div style="position:relative;height:120px"><canvas id="chartMain" role="img" aria-label="Gráfica de tendencia temperatura y humedad">Tendencia en tiempo real</canvas></div>
+        </div>
+        <div class="card-dark">
+          <div class="card-title"><i class="ti ti-sun" aria-hidden="true" style="color:#FBBF24;margin-right:5px"></i> Luz, Presión &amp; EC — niveles</div>
+          <div class="gauge-list" id="gaugeList"></div>
+        </div>
+      </div>
+
+      <div class="bot-row">
+        <div class="card-dark">
+          <div class="card-title"><i class="ti ti-leaf" aria-hidden="true" style="color:#00D296;margin-right:5px"></i> Nutrientes NPK</div>
+          <div class="npk-inner" id="npkBlock"></div>
+        </div>
+        <div class="card-dark">
+          <div class="card-title"><i class="ti ti-wind" aria-hidden="true" style="color:#06B6D4;margin-right:5px"></i> Calidad del aire (simulada)</div>
+          <div class="aqi-row">
+            <div class="aqi-ring-wrap">
+              <svg width="70" height="70" viewBox="0 0 70 70">
+                <circle cx="35" cy="35" r="28" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="7"/>
+                <circle id="aqiArc" cx="35" cy="35" r="28" fill="none" stroke="#00D296" stroke-width="7" stroke-linecap="round"
+                  stroke-dasharray="176" stroke-dashoffset="100" transform="rotate(-90 35 35)" style="transition:stroke-dashoffset .6s,stroke .4s"/>
+              </svg>
+              <div class="aqi-center"><div class="aqi-num" id="aqiNum">—</div><div class="aqi-lbl">AQI</div></div>
+            </div>
+            <div class="aqi-info">
+              <h4 id="aqiLabel" style="color:#00D296">Calculando...</h4>
+              <p id="aqiDesc">Analizando parámetros...</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-dark">
+          <div class="card-title"><i class="ti ti-clock" aria-hidden="true" style="color:#A78BFA;margin-right:5px"></i> Estado general</div>
+          <div style="display:flex;flex-direction:column;gap:8px" id="statusList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <div><span class="status-dot" style="background:#00D296"></span><span id="clock">—</span> · Actualización cada 2s</div>
+      <div class="team-chips">
+        <span class="chip">Jhossep</span>
+        <span class="chip">Juan José</span>
+        <span class="chip">Alexis</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const SENSORS = [
+  {id:'temp', min:18, max:35, opt:[20,28], dec:1},
+  {id:'huma', min:30, max:95, opt:[50,75], dec:0},
+  {id:'hums', min:10, max:90, opt:[40,70], dec:0},
+  {id:'ec',   min:0.5,max:4.5,opt:[1.5,3.0],dec:2},
+  {id:'ph',   min:4.0,max:9.0,opt:[6.0,7.0],dec:1},
+  {id:'riego',min:0,  max:100,opt:[40,80], dec:0},
+  {id:'presion',min:950,max:1050,opt:[990,1025],dec:0},
+  {id:'luz',  min:500,max:12000,opt:[3000,9000],dec:0},
+  {id:'npk_n',min:10, max:200, opt:[60,140],dec:1},
+  {id:'npk_p',min:5,  max:80,  opt:[20,60], dec:1},
+  {id:'npk_k',min:20, max:250, opt:[80,180],dec:1},
+];
+
+let v = {};
+const hist = {};
+const MAX = 20;
+
+function rnd(min,max,dec){ return parseFloat((min+Math.random()*(max-min)).toFixed(dec)); }
+function step(id,delta){ const s=SENSORS.find(x=>x.id===id); let nv=(v[id]||rnd(s.min,s.max,s.dec))+(Math.random()-.5)*2*delta; return parseFloat(Math.max(s.min,Math.min(s.max,nv)).toFixed(s.dec)); }
+
+function init(){ SENSORS.forEach(s=>{ v[s.id]=rnd(s.min,s.max,s.dec); hist[s.id]=[]; }); }
+
+function update(){
+  SENSORS.forEach(s=>{
+    const delta=(s.max-s.min)*0.025;
+    v[s.id]=step(s.id,delta);
+    if(hist[s.id].length>=MAX) hist[s.id].shift();
+    hist[s.id].push(v[s.id]);
+  });
+}
+
+function status(id){
+  const s=SENSORS.find(x=>x.id===id);
+  if(!s)return'ok';
+  const val=v[id], [lo,hi]=s.opt, m=(hi-lo)*0.3;
+  if(val>=lo&&val<=hi)return'ok';
+  if(val>=lo-m&&val<=hi+m)return'warn';
+  return'danger';
+}
+
+function statusColor(st){ return st==='ok'?'#00D296':st==='warn'?'#FBBF24':'#E54D7B'; }
+
+function render(){
+  document.getElementById('hv-temp').innerHTML = v.temp+'<span>°C</span>';
+  document.getElementById('hv-huma').textContent = v.huma;
+  document.getElementById('hv-hums').innerHTML = v.hums+'<span>%</span>';
+  document.getElementById('hv-riego').textContent = v.riego;
+  document.getElementById('mv-ec').textContent = v.ec;
+  document.getElementById('mv-ph').textContent = v.ph;
+  const phSt=status('ph');
+  const phB=document.getElementById('ph-badge');
+  phB.textContent=phSt==='ok'?'óptimo':phSt==='warn'?'alerta':'crítico';
+  phB.style.color=statusColor(phSt);
+
+  // NPK
+  const npkData=[
+    {id:'npk_n',letter:'N',cls:'nl-n',color:'#00D296',max:200},
+    {id:'npk_p',letter:'P',cls:'nl-p',color:'#FBBF24',max:80},
+    {id:'npk_k',letter:'K',cls:'nl-k',color:'#E54D7B',max:250},
+  ];
+  document.getElementById('npkBlock').innerHTML = npkData.map(n=>`
+    <div class="npk-row">
+      <span class="npk-letter ${n.cls}">${n.letter}</span>
+      <div class="npk-bar-bg"><div class="npk-bar" style="width:${(v[n.id]/n.max*100).toFixed(1)}%;background:${n.color}"></div></div>
+      <span class="npk-val">${v[n.id]} mg/L</span>
+    </div>
+  `).join('');
+
+  // Gauges
+  const gaugeData=[
+    {id:'luz',label:'Intensidad luz',unit:'lux',max:12000,color:'#FBBF24'},
+    {id:'presion',label:'Presión atm.',unit:'hPa',min:950,max:1050,color:'#A78BFA'},
+    {id:'ec',label:'EC',unit:'mS/cm',max:4.5,min:0.5,color:'#E54D7B'},
+    {id:'riego',label:'Nivel riego',unit:'%',max:100,color:'#06B6D4'},
+  ];
+  document.getElementById('gaugeList').innerHTML = gaugeData.map(g=>{
+    const mn=g.min||0, pct=((v[g.id]-mn)/(g.max-mn)*100).toFixed(1);
+    return `<div>
+      <div class="gauge-item-label"><span class="gauge-item-name">${g.label}</span><span class="gauge-item-val">${v[g.id]} ${g.unit}</span></div>
+      <div class="gauge-bg"><div class="gauge-fill" style="width:${pct}%;background:${g.color}"></div></div>
+    </div>`;
+  }).join('');
+
+  // AQI
+  let score=50;
+  if(v.huma<40||v.huma>85)score+=15;
+  if(v.temp>30||v.temp<15)score+=10;
+  if(v.presion<970||v.presion>1035)score+=8;
+  score=Math.round(Math.max(10,Math.min(180,score+(Math.random()*6-3))));
+  const circumference=176;
+  const offset=circumference-(score/180)*circumference;
+  document.getElementById('aqiNum').textContent=score;
+  document.getElementById('aqiArc').style.strokeDashoffset=offset;
+  let aqiColor,aqiLbl,aqiDesc;
+  if(score<=50){aqiColor='#00D296';aqiLbl='Buena';aqiDesc='Condiciones ideales. Ambiente bien ventilado.';}
+  else if(score<=100){aqiColor='#FBBF24';aqiLbl='Moderada';aqiDesc='Revisar ventilación o temperatura del área.';}
+  else{aqiColor='#E54D7B';aqiLbl='Deficiente';aqiDesc='Se requiere acción inmediata en el invernadero.';}
+  document.getElementById('aqiArc').style.stroke=aqiColor;
+  document.getElementById('aqiLabel').textContent='Calidad: '+aqiLbl;
+  document.getElementById('aqiLabel').style.color=aqiColor;
+  document.getElementById('aqiDesc').textContent=aqiDesc;
+
+  // Status list
+  const statusItems=[
+    {id:'temp',label:'Temperatura',icon:'ti-temperature'},
+    {id:'hums',label:'Humedad suelo',icon:'ti-seeding'},
+    {id:'ec',label:'EC',icon:'ti-bolt'},
+    {id:'ph',label:'pH',icon:'ti-flask'},
+    {id:'luz',label:'Luz',icon:'ti-sun'},
+  ];
+  document.getElementById('statusList').innerHTML = statusItems.map(si=>{
+    const st=status(si.id); const c=statusColor(st);
+    const lbl=st==='ok'?'Óptimo':st==='warn'?'Alerta':'Crítico';
+    return `<div style="display:flex;align-items:center;justify-content:space-between">
+      <span style="font-size:11px;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:5px"><i class="ti ${si.icon}" style="color:${c}"></i>${si.label}</span>
+      <span style="font-size:10px;font-weight:600;color:${c};background:${c}22;padding:2px 8px;border-radius:10px">${lbl}</span>
+    </div>`;
+  }).join('');
+
+  // Clock
+  document.getElementById('clock').textContent=new Date().toLocaleTimeString('es-CO',{hour12:false});
+}
+
+let chart;
+let currentMode = 'graficas';
+
+function updateChartDef(){
+  if(!chart) return;
+  const titles = {
+    temp: 'Temperatura — tendencia',
+    hums: 'Humedad suelo — tendencia',
+    ecph: 'EC / pH — tendencia',
+    npk: 'Nutrientes NPK — tendencia',
+    riego: 'Nivel de Riego — tendencia',
+    luzpresion: 'Luz & Presión — tendencia',
+    graficas: 'Temperatura & Humedad suelo — tendencia'
+  };
+  const ct = document.getElementById('chartTitle');
+  if(ct) ct.innerHTML = `<i class="ti ti-chart-line" aria-hidden="true" style="color:#7C6FCD;margin-right:5px"></i> ${titles[currentMode] || titles.graficas}`;
+
+  if(currentMode === 'temp') {
+    chart.data.datasets = [{label:'Temp',data:[...hist['temp']],borderColor:'#A855F7',borderWidth:2,fill:true,backgroundColor:'rgba(168,85,247,0.08)',tension:.4,pointRadius:0}];
+  } else if(currentMode === 'hums') {
+    chart.data.datasets = [{label:'Humedad',data:[...hist['hums']],borderColor:'#06B6D4',borderWidth:2,fill:true,backgroundColor:'rgba(6,182,212,0.06)',tension:.4,pointRadius:0}];
+  } else if(currentMode === 'ecph') {
+    chart.data.datasets = [
+      {label:'EC',data:[...hist['ec']],borderColor:'#E54D7B',borderWidth:2,fill:true,backgroundColor:'rgba(229,77,123,0.08)',tension:.4,pointRadius:0},
+      {label:'pH',data:[...hist['ph']],borderColor:'#00D296',borderWidth:2,fill:true,backgroundColor:'rgba(0,210,150,0.08)',tension:.4,pointRadius:0}
+    ];
+  } else if(currentMode === 'npk') {
+    chart.data.datasets = [
+      {label:'N',data:[...hist['npk_n']],borderColor:'#00D296',borderWidth:2,fill:false,tension:.4,pointRadius:0},
+      {label:'P',data:[...hist['npk_p']],borderColor:'#FBBF24',borderWidth:2,fill:false,tension:.4,pointRadius:0},
+      {label:'K',data:[...hist['npk_k']],borderColor:'#E54D7B',borderWidth:2,fill:false,tension:.4,pointRadius:0}
+    ];
+  } else if(currentMode === 'riego') {
+    chart.data.datasets = [{label:'Riego',data:[...hist['riego']],borderColor:'#06B6D4',borderWidth:2,fill:true,backgroundColor:'rgba(6,182,212,0.06)',tension:.4,pointRadius:0}];
+  } else if(currentMode === 'luzpresion') {
+    chart.data.datasets = [
+      {label:'Luz',data:[...hist['luz']],borderColor:'#FBBF24',borderWidth:2,fill:false,tension:.4,pointRadius:0},
+      {label:'Presión',data:[...hist['presion']],borderColor:'#A78BFA',borderWidth:2,fill:false,tension:.4,pointRadius:0}
+    ];
+  } else {
+    chart.data.datasets = [
+      {label:'Temp',data:[...hist['temp']],borderColor:'#A855F7',borderWidth:2,fill:true,backgroundColor:'rgba(168,85,247,0.08)',tension:.4,pointRadius:0},
+      {label:'Humedad',data:[...hist['hums']],borderColor:'#06B6D4',borderWidth:2,fill:true,backgroundColor:'rgba(6,182,212,0.06)',tension:.4,pointRadius:0}
+    ];
+  }
+  chart.update('none');
+}
+
+function initChart(){
+  chart=new Chart(document.getElementById('chartMain'),{
+    type:'line',
+    data:{
+      labels:Array(MAX).fill(''),
+      datasets:[]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,animation:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{grid:{display:false},ticks:{display:false},border:{display:false}},
+        y:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{font:{size:10},color:'rgba(255,255,255,0.3)'},border:{display:false}}
+      }
+    }
+  });
+  updateChartDef();
+}
+
+function updateChart(){
+  updateChartDef();
+}
+
+document.querySelectorAll('.sidebar .nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.sidebar .nav-item').forEach(n => n.classList.remove('active'));
+    item.classList.add('active');
+    
+    let text = item.textContent.trim().toLowerCase();
+    if(text.includes('temperatura')) currentMode = 'temp';
+    else if(text.includes('humedad')) currentMode = 'hums';
+    else if(text.includes('ec / ph')) currentMode = 'ecph';
+    else if(text.includes('npk')) currentMode = 'npk';
+    else if(text.includes('riego')) currentMode = 'riego';
+    else if(text.includes('luz / pres')) currentMode = 'luzpresion';
+    else currentMode = 'graficas';
+    
+    updateChartDef();
+  });
+});
+
+init();
+update();
+render();
+setTimeout(()=>{
+  initChart();
+  setInterval(()=>{ update(); render(); updateChart(); },2000);
+},100);
+</script>

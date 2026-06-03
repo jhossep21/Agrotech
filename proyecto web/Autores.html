@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autores - AgroTech Innovate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.88)), url('logo/fondo.avif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 50px 24px 60px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            text-align: center;
+            background: linear-gradient(to right, #818cf8, #34d399);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-dim);
+            margin-bottom: 60px;
+        }
+
+        .authors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+            margin-bottom: 50px;
+        }
+
+        .author-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease;
+            text-align: center;
+        }
+
+        .author-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        .author-img-wrap {
+            position: relative;
+            overflow: hidden;
+            height: 260px;
+        }
+
+        .author-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 0.5s ease;
+            filter: grayscale(20%);
+        }
+
+        .author-card:hover .author-img-wrap img {
+            transform: scale(1.08);
+            filter: grayscale(0%);
+        }
+
+        .author-img-wrap::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(transparent, var(--bg-dark));
+        }
+
+        .author-info {
+            padding: 20px 24px 28px;
+        }
+
+        .author-name {
+            font-size: 1.25rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .author-role {
+            font-size: 0.8rem;
+            color: #a5b4fc;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 12px;
+        }
+
+        .author-desc {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        .author-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 14px;
+        }
+
+        .author-tag {
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+        }
+
+        .team-footer {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .team-footer p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        .team-footer strong {
+            color: var(--text-main);
+        }
+    </style>
+    <script>
+        if (window.top === window.self) {
+            window.location.href = 'index.html?page=' + window.location.pathname.split('/').pop();
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Equipo AgroTech</h1>
+        <p class="subtitle">El equipo creativo y técnico detrás del proyecto AgroTech Innovate.</p>
+
+        <div class="authors-grid">
+            <div class="author-card">
+                <div class="author-img-wrap">
+                    <img src="imagen/imagen1.png" alt="Jhossep David Trujillo Claros">
+                </div>
+                <div class="author-info">
+                    <div class="author-name">Jhossep David Trujillo Claros</div>
+                    <div class="author-role">Hardware & Firmware</div>
+                    <div class="author-desc">Responsable del diseño del circuito, programación del ESP32 y configuración
+                        de sensores.</div>
+                    <div class="author-tags">
+                        <span class="author-tag">ESP32</span>
+                        <span class="author-tag">Arduino</span>
+                        <span class="author-tag">IoT</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="author-card">
+                <div class="author-img-wrap">
+                    <img src="imagen/imagen2.png" alt="Juan Jose Mejia Rivera">
+                </div>
+                <div class="author-info">
+                    <div class="author-name">Juan Jose Mejia Rivera</div>
+                    <div class="author-role">Backend & Base de Datos</div>
+                    <div class="author-desc">Encargado del servidor, base de datos MySQL, Node-RED y arquitectura de red
+                        LAN/WAN.</div>
+                    <div class="author-tags">
+                        <span class="author-tag">MySQL</span>
+                        <span class="author-tag">Node-RED</span>
+                        <span class="author-tag">MQTT</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="author-card">
+                <div class="author-img-wrap">
+                    <img src="imagen/imagen3.png" alt="Jaider Alexis Tuberquia Cataño">
+                </div>
+                <div class="author-info">
+                    <div class="author-name">Jaider Alexis Tuberquia Cataño</div>
+                    <div class="author-role">Frontend & Digital Twin</div>
+                    <div class="author-desc">Diseño de la interfaz web, gráficos interactivos, Digital Twin y modelo 3D
+                        del prototipo.</div>
+                    <div class="author-tags">
+                        <span class="author-tag">HTML/CSS</span>
+                        <span class="author-tag">Chart.js</span>
+                        <span class="author-tag">Fusion 360</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="team-footer">
+            <p><strong>AgroTech Innovate</strong> — Proyecto desarrollado en 2026 como parte de un proyecto escolar de
+                innovación tecnológica aplicada a la agricultura de precisión.</p>
+        </div>
+    </div>
+</body>
+
+</html>

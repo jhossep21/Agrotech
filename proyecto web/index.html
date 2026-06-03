@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Proyecto AgroTech Innovate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --accent: #22c55e;
+            --sidebar-width: 280px;
+            --bg-dark: #0f172a;
+            --glass: rgba(15, 23, 42, 0.92);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --sidebar-hover: rgba(255, 255, 255, 0.06);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: url('logo/fondo.avif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+        }
+
+        /* ── Sidebar ── */
+        #sidebar {
+            width: var(--sidebar-width);
+            height: 100%;
+            background: var(--glass);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 200;
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 22px 18px 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .sidebar-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            object-fit: contain;
+            background: rgba(255,255,255,0.05);
+            padding: 3px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-title-wrap h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #818cf8, #34d399);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .sidebar-title-wrap span {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            font-weight: 400;
+            letter-spacing: 0.4px;
+        }
+
+        .nav-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 14px 10px;
+        }
+
+        .nav-container::-webkit-scrollbar { width: 3px; }
+        .nav-container::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.12);
+            border-radius: 10px;
+        }
+
+        .nav-group-title {
+            font-size: 0.67rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-dim);
+            margin: 16px 0 7px 12px;
+            font-weight: 600;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            color: var(--text-dim);
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            margin-bottom: 2px;
+        }
+
+        .nav-link .nav-icon {
+            font-size: 0.95rem;
+            width: 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .nav-link:hover {
+            background: var(--sidebar-hover);
+            color: var(--text-main);
+            transform: translateX(4px);
+        }
+
+        .nav-link.active {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary-light);
+            border-left: 3px solid var(--primary);
+            padding-left: 9px;
+        }
+
+        .sidebar-footer {
+            padding: 14px 20px;
+            border-top: 1px solid var(--border);
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            text-align: center;
+        }
+
+        /* ── Main Content ── */
+        #main-content {
+            flex-grow: 1;
+            height: 100%;
+            position: relative;
+            background: rgba(15, 23, 42, 0.35);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── Topbar (mobile) ── */
+        #topbar {
+            display: none;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 18px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 150;
+            flex-shrink: 0;
+        }
+
+        #hamburger {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            transition: background 0.2s;
+        }
+
+        #hamburger:hover { background: var(--sidebar-hover); }
+
+        #hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--text-main);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        #hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        #hamburger.open span:nth-child(2) { opacity: 0; }
+        #hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        #topbar-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            background: linear-gradient(to right, #818cf8, #34d399);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #content-frame {
+            width: 100%;
+            flex-grow: 1;
+            border: none;
+            background: transparent;
+        }
+
+        #overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 190;
+            backdrop-filter: blur(2px);
+        }
+
+        @media (max-width: 768px) {
+            #sidebar {
+                position: fixed;
+                top: 0; left: 0;
+                height: 100%;
+                transform: translateX(-100%);
+            }
+            #sidebar.open {
+                transform: translateX(0);
+                box-shadow: 4px 0 40px rgba(0,0,0,0.5);
+            }
+            #topbar { display: flex; }
+            #overlay.visible { display: block; }
+            body { height: 100vh; }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="overlay"></div>
+
+    <aside id="sidebar">
+        <div class="sidebar-header">
+            <img src="logo/logo.png" alt="AgroTech Logo" class="sidebar-logo">
+            <div class="sidebar-title-wrap">
+                <h2>AgroTech Innovate</h2>
+                <span>Agriculture of Future</span>
+            </div>
+        </div>
+
+        <div class="nav-container">
+            <p class="nav-group-title">Principal</p>
+            <a href="Contenidos.html" target="contentFrame" class="nav-link active">
+                <span class="nav-icon">🏠</span> Contenidos
+            </a>
+            <a href="Digital_Twin.html" target="contentFrame" class="nav-link">
+                <span class="nav-icon">💎</span> Digital Twin
+            </a>
+            <a href="Proyecto.html" target="contentFrame" class="nav-link">
+                <span class="nav-icon">📋</span> Proyecto
+            </a>
+
+            <p class="nav-group-title">Hardware & Software</p>
+            <a href="Sensores.html" target="contentFrame" class="nav-link">
+                <span class="nav-icon">📡</span> Sensores
+            </a>
+            <a href="Circuito.html" target="contentFrame" class="nav-link">
+                <span class="nav-icon">⚡</span> Circuito
+            </a>
+            <a href="Programa_ESP32.html" target="contentFrame" class="nav-link">
+                <span class="nav-icon">💻</span> Programa ESP32
+            </a>
+            <a href="Prototipo_3D.html" target="contentFrame" class="nav-link">
+                <span class="nav-icon">🖨️</span> Prototipo 3D
+            </a>
+            <a href="Prototipo_real.html" target="contentFrame" class="nav-link">
+                <span class="nav-icon">🔧</span> Prototipo Real
+            </a>
+
+            <p class="nav-group-title">Datos & Conectividad</p>
+            <a href="dashboard.html" target="contentFrame" class="nav-link">
+                <span class="nav-icon">📈</span> Dashboard
+            </a>
+            <a href="Base_datos.html" target="contentFrame" class="nav-link">
+                <span class="nav-icon">🗄️</span> Base de Datos
+            </a>
+            <a href="Graficos.html" target="contentFrame" class="nav-link">
+                <span class="nav-icon">📊</span> Gráficos
+            </a>
+            <a href="Servidor_LAN.html" target="contentFrame" class="nav-link">
+                <span class="nav-icon">🌐</span> Servidor LAN
+            </a>
+            <a href="Servidor_WAN.html" target="contentFrame" class="nav-link">
+                <span class="nav-icon">☁️</span> Servidor WAN
+            </a>
+            <a href="python.html" target="contentFrame" class="nav-link">
+                <span class="nav-icon">🐍</span> Servidor Python
+            </a>
+
+            <p class="nav-group-title">Identidad & Extras</p>
+            <a href="Autores.html" target="contentFrame" class="nav-link">
+                <span class="nav-icon">👥</span> Autores
+            </a>
+            <a href="Evidencias.html" target="contentFrame" class="nav-link">
+                <span class="nav-icon">📸</span> Evidencias
+            </a>
+            <a href="Logo.html" target="contentFrame" class="nav-link">
+                <span class="nav-icon">🎨</span> Logo
+            </a>
+            <a href="Lema.html" target="contentFrame" class="nav-link">
+                <span class="nav-icon">✨</span> Lema
+            </a>
+            <a href="Colores.html" target="contentFrame" class="nav-link">
+                <span class="nav-icon">🎭</span> Colores
+            </a>
+            <a href="game.html" target="contentFrame" class="nav-link">
+                <span class="nav-icon">🎮</span> Juego Interactivo
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            AgroTech Innovate &copy; 2026
+        </div>
+    </aside>
+
+    <main id="main-content">
+        <div id="topbar">
+            <button id="hamburger" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+            <span id="topbar-title">AgroTech Innovate</span>
+        </div>
+        <iframe src="Contenidos.html" name="contentFrame" id="content-frame"></iframe>
+    </main>
+
+    <script>
+        const links = document.querySelectorAll('.nav-link');
+        const iframe = document.getElementById('content-frame');
+        const hamburger = document.getElementById('hamburger');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        links.forEach(link => {
+            link.addEventListener('click', function () {
+                links.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                if (window.innerWidth <= 768) closeSidebar();
+            });
+        });
+
+        function openSidebar() {
+            sidebar.classList.add('open');
+            hamburger.classList.add('open');
+            overlay.classList.add('visible');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.remove('open');
+            hamburger.classList.remove('open');
+            overlay.classList.remove('visible');
+        }
+
+        hamburger.addEventListener('click', () => {
+            sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
+        });
+
+        overlay.addEventListener('click', closeSidebar);
+
+        window.addEventListener('load', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const page = urlParams.get('page');
+            if (page) {
+                iframe.src = page;
+                links.forEach(l => {
+                    if (l.getAttribute('href') === page) {
+                        links.forEach(link => link.classList.remove('active'));
+                        l.classList.add('active');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

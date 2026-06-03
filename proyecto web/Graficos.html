@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gráficos - AgroTech Innovate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --accent: #22c55e;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border: rgba(255,255,255,0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image:
+                linear-gradient(rgba(15,23,42,0.88), rgba(15,23,42,0.88)),
+                url('logo/fondo.avif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-main);
+            padding: 50px 24px 60px;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .page-header { text-align: center; margin-bottom: 50px; }
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #818cf8, #34d399);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        .subtitle { font-size: 1rem; color: var(--text-dim); }
+
+        /* Live stats row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+        .stat-pill {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 16px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .stat-pill:hover { transform: translateY(-4px); }
+        .stat-pill .label { font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+        .stat-pill .value { font-size: 1.7rem; font-weight: 700; }
+        .stat-pill .unit { font-size: 0.8rem; color: var(--text-dim); margin-top: 2px; }
+        .color-temp { color: #f97316; }
+        .color-hum  { color: #38bdf8; }
+        .color-pres { color: #a78bfa; }
+        .color-luz  { color: #fbbf24; }
+        .color-ph   { color: #34d399; }
+        .color-ec   { color: #f472b6; }
+
+        /* Charts grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .chart-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+        }
+        .chart-card.full { grid-column: span 2; }
+        .chart-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+        .chart-subtitle { font-size: 0.78rem; color: var(--text-dim); margin-bottom: 20px; }
+        .chart-wrapper { position: relative; height: 220px; }
+        .chart-wrapper.tall { height: 280px; }
+
+        /* Simulate button */
+        .sim-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            background: rgba(99,102,241,0.15);
+            border: 1px solid rgba(99,102,241,0.3);
+            border-radius: 100px;
+            color: #a5b4fc;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 24px;
+        }
+        .sim-btn:hover { background: rgba(99,102,241,0.25); transform: translateY(-2px); }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .charts-grid { grid-template-columns: 1fr; }
+            .chart-card.full { grid-column: span 1; }
+        }
+    </style>
+    <script>
+        if (window.top === window.self) {
+            window.location.href = 'index.html?page=' + window.location.pathname.split('/').pop();
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h1>Gráficos en Tiempo Real</h1>
+            <p class="subtitle">Visualización de datos ambientales y de suelo capturados por los sensores del sistema.</p>
+        </div>
+
+        <!-- Live stats -->
+        <div class="stats-row">
+            <div class="stat-pill">
+                <div class="label">Temperatura</div>
+                <div class="value color-temp" id="val-temp">24.3</div>
+                <div class="unit">°C</div>
+            </div>
+            <div class="stat-pill">
+                <div class="label">Humedad</div>
+                <div class="value color-hum" id="val-hum">67</div>
+                <div class="unit">%</div>
+            </div>
+            <div class="stat-pill">
+                <div class="label">Presión</div>
+                <div class="value color-pres" id="val-pres">1013</div>
+                <div class="unit">hPa</div>
+            </div>
+            <div class="stat-pill">
+                <div class="label">Luminosidad</div>
+                <div class="value color-luz" id="val-luz">820</div>
+                <div class="unit">Lux</div>
+            </div>
+            <div class="stat-pill">
+                <div class="label">pH Suelo</div>
+                <div class="value color-ph" id="val-ph">6.8</div>
+                <div class="unit">pH</div>
+            </div>
+            <div class="stat-pill">
+                <div class="label">EC Suelo</div>
+                <div class="value color-ec" id="val-ec">1.4</div>
+                <div class="unit">mS/cm</div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+            <div class="chart-card full">
+                <div class="chart-title">Temperatura y Humedad — Últimas 24 horas</div>
+                <div class="chart-subtitle">Lecturas del sensor BME280 cada hora</div>
+                <div class="chart-wrapper tall">
+                    <canvas id="chartTempHum"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-title">Parámetros del Suelo</div>
+                <div class="chart-subtitle">NPK, pH y EC actuales</div>
+                <div class="chart-wrapper">
+                    <canvas id="chartSuelo"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-title">Luminosidad Diaria</div>
+                <div class="chart-subtitle">Sensor BH1750 — Lux por hora</div>
+                <div class="chart-wrapper">
+                    <canvas id="chartLuz"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align:center;">
+            <button class="sim-btn" onclick="updateData()">
+                ↻ Simular nueva lectura
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const hours = ['00','01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23'];
+
+        function randArr(min, max, n=24) {
+            return Array.from({length:n}, () => +(Math.random()*(max-min)+min).toFixed(1));
+        }
+
+        const chartDefaults = {
+            plugins: { legend: { labels: { color: '#94a3b8', font: { family: 'Inter', size: 12 } } } },
+            scales: {
+                x: { ticks: { color: '#64748b' }, grid: { color: 'rgba(255,255,255,0.04)' } },
+                y: { ticks: { color: '#64748b' }, grid: { color: 'rgba(255,255,255,0.06)' } }
+            }
+        };
+
+        // Chart 1: Temp + Hum
+        const ctxTH = document.getElementById('chartTempHum').getContext('2d');
+        const chartTH = new Chart(ctxTH, {
+            type: 'line',
+            data: {
+                labels: hours,
+                datasets: [
+                    {
+                        label: 'Temperatura (°C)',
+                        data: randArr(18, 32),
+                        borderColor: '#f97316',
+                        backgroundColor: 'rgba(249,115,22,0.08)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 3,
+                        pointBackgroundColor: '#f97316'
+                    },
+                    {
+                        label: 'Humedad (%)',
+                        data: randArr(45, 85),
+                        borderColor: '#38bdf8',
+                        backgroundColor: 'rgba(56,189,248,0.08)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 3,
+                        pointBackgroundColor: '#38bdf8'
+                    }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, ...chartDefaults }
+        });
+
+        // Chart 2: Suelo (radar)
+        const ctxS = document.getElementById('chartSuelo').getContext('2d');
+        const chartSuelo = new Chart(ctxS, {
+            type: 'radar',
+            data: {
+                labels: ['Nitrógeno', 'Fósforo', 'Potasio', 'pH', 'Humedad', 'EC'],
+                datasets: [{
+                    label: 'Suelo Actual',
+                    data: [72, 58, 65, 68, 74, 55],
+                    borderColor: '#34d399',
+                    backgroundColor: 'rgba(52,211,153,0.15)',
+                    pointBackgroundColor: '#34d399',
+                    pointRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { labels: { color: '#94a3b8', font: { family: 'Inter', size: 11 } } } },
+                scales: {
+                    r: {
+                        ticks: { color: '#64748b', backdropColor: 'transparent' },
+                        grid: { color: 'rgba(255,255,255,0.06)' },
+                        pointLabels: { color: '#94a3b8', font: { size: 11 } }
+                    }
+                }
+            }
+        });
+
+        // Chart 3: Luz
+        const ctxL = document.getElementById('chartLuz').getContext('2d');
+        const chartLuz = new Chart(ctxL, {
+            type: 'bar',
+            data: {
+                labels: hours,
+                datasets: [{
+                    label: 'Luminosidad (Lux)',
+                    data: randArr(0, 1200),
+                    backgroundColor: 'rgba(251,191,36,0.6)',
+                    borderColor: '#fbbf24',
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, ...chartDefaults }
+        });
+
+        function updateData() {
+            // Update stats
+            document.getElementById('val-temp').textContent = (Math.random()*14+18).toFixed(1);
+            document.getElementById('val-hum').textContent  = Math.floor(Math.random()*40+45);
+            document.getElementById('val-pres').textContent = Math.floor(Math.random()*30+1000);
+            document.getElementById('val-luz').textContent  = Math.floor(Math.random()*1000+200);
+            document.getElementById('val-ph').textContent   = (Math.random()*2+5.5).toFixed(1);
+            document.getElementById('val-ec').textContent   = (Math.random()*2+0.5).toFixed(1);
+
+            // Update charts
+            chartTH.data.datasets[0].data = randArr(18,32);
+            chartTH.data.datasets[1].data = randArr(45,85);
+            chartTH.update();
+
+            chartSuelo.data.datasets[0].data = [
+                Math.floor(Math.random()*40+50),
+                Math.floor(Math.random()*40+40),
+                Math.floor(Math.random()*40+45),
+                Math.floor(Math.random()*30+55),
+                Math.floor(Math.random()*40+50),
+                Math.floor(Math.random()*40+40)
+            ];
+            chartSuelo.update();
+
+            chartLuz.data.datasets[0].data = randArr(0,1200);
+            chartLuz.update();
+        }
+    </script>
+</body>
+</html>

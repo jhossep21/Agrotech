@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego - AgroTech Innovate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --accent: #22c55e;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border: rgba(255,255,255,0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(rgba(15,23,42,0.9), rgba(15,23,42,0.9)), url('logo/fondo.avif');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            color: var(--text-main); min-height: 100vh;
+            display: flex; align-items: center; justify-content: center; padding: 30px 20px;
+        }
+        .game-container { max-width: 680px; width: 100%; }
+
+        /* Header */
+        .game-header { text-align: center; margin-bottom: 40px; }
+        .game-badge {
+            display: inline-block; padding: 6px 16px;
+            background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3);
+            border-radius: 100px; font-size: 0.75rem; color: #a5b4fc;
+            font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px;
+        }
+        h1 {
+            font-size: 2.4rem; font-weight: 800;
+            background: linear-gradient(to right, #818cf8, #34d399);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .game-desc { color: var(--text-dim); font-size: 0.95rem; }
+
+        /* Score bar */
+        .score-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--card-bg); backdrop-filter: blur(16px);
+            border: 1px solid var(--border); border-radius: 16px;
+            padding: 16px 24px; margin-bottom: 24px;
+        }
+        .score-item { text-align: center; }
+        .score-label { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
+        .score-value { font-size: 1.5rem; font-weight: 800; color: #a5b4fc; }
+        .score-value.green { color: #34d399; }
+        .score-value.orange { color: #fbbf24; }
+
+        /* Progress bar */
+        .progress-wrap { margin-bottom: 24px; }
+        .progress-bar {
+            width: 100%; height: 4px; background: var(--border);
+            border-radius: 2px; overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%; background: linear-gradient(to right, #818cf8, #34d399);
+            border-radius: 2px; transition: width 0.5s ease;
+        }
+        .progress-text { font-size: 0.75rem; color: var(--text-dim); text-align: right; margin-top: 6px; }
+
+        /* Question card */
+        .question-card {
+            background: var(--card-bg); backdrop-filter: blur(16px);
+            border: 1px solid var(--border); border-radius: 24px;
+            padding: 36px; margin-bottom: 20px;
+        }
+        .question-cat {
+            font-size: 0.72rem; color: #a5b4fc; text-transform: uppercase;
+            letter-spacing: 1px; font-weight: 600; margin-bottom: 16px;
+        }
+        .question-text { font-size: 1.15rem; font-weight: 600; color: var(--text-main); line-height: 1.5; }
+
+        /* Options */
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .option-btn {
+            padding: 16px 18px; border-radius: 14px;
+            background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+            color: var(--text-dim); font-size: 0.9rem; font-weight: 500;
+            cursor: pointer; text-align: left; transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        .option-btn:hover:not(:disabled) {
+            background: rgba(99,102,241,0.1); border-color: rgba(99,102,241,0.3); color: var(--text-main);
+        }
+        .option-btn.correct {
+            background: rgba(34,197,94,0.15); border-color: rgba(34,197,94,0.5); color: #4ade80;
+        }
+        .option-btn.wrong {
+            background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.3); color: #f87171;
+        }
+        .option-btn:disabled { cursor: default; }
+
+        /* Feedback */
+        .feedback {
+            padding: 14px 20px; border-radius: 12px; margin-bottom: 16px;
+            font-size: 0.9rem; font-weight: 500; display: none;
+        }
+        .feedback.correct { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.2); color: #4ade80; }
+        .feedback.wrong   { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.2); color: #f87171; }
+
+        /* Buttons */
+        .next-btn {
+            width: 100%; padding: 16px; border-radius: 14px;
+            background: linear-gradient(to right, #6366f1, #818cf8);
+            border: none; color: white; font-size: 1rem; font-weight: 700;
+            cursor: pointer; transition: all 0.2s ease; font-family: 'Inter', sans-serif;
+            display: none;
+        }
+        .next-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(99,102,241,0.3); }
+
+        /* Result screen */
+        #result-screen { display: none; text-align: center; }
+        .result-card {
+            background: var(--card-bg); backdrop-filter: blur(16px);
+            border: 1px solid var(--border); border-radius: 28px; padding: 50px 36px;
+        }
+        .result-emoji { font-size: 4rem; margin-bottom: 20px; }
+        .result-title { font-size: 2rem; font-weight: 800; margin-bottom: 12px; }
+        .result-score { font-size: 3.5rem; font-weight: 800; color: #34d399; margin: 20px 0; }
+        .result-msg { color: var(--text-dim); margin-bottom: 30px; }
+        .restart-btn {
+            padding: 14px 36px; border-radius: 100px;
+            background: linear-gradient(to right, #6366f1, #818cf8);
+            border: none; color: white; font-size: 1rem; font-weight: 700;
+            cursor: pointer; transition: all 0.2s ease; font-family: 'Inter', sans-serif;
+        }
+        .restart-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(99,102,241,0.3); }
+
+        @media (max-width: 500px) {
+            .options-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+    <script>
+        if (window.top === window.self) {
+            window.location.href = 'index.html?page=' + window.location.pathname.split('/').pop();
+        }
+    </script>
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <div class="game-badge">🎮 Trivia Interactiva</div>
+            <h1>AgroTech Quiz</h1>
+            <p class="game-desc">Pon a prueba tus conocimientos sobre IoT, sensores y agricultura inteligente.</p>
+        </div>
+
+        <div id="game-screen">
+            <div class="score-bar">
+                <div class="score-item">
+                    <div class="score-label">Puntos</div>
+                    <div class="score-value green" id="score">0</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label">Pregunta</div>
+                    <div class="score-value" id="q-counter">1 / 10</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label">Racha</div>
+                    <div class="score-value orange" id="streak">0 🔥</div>
+                </div>
+            </div>
+
+            <div class="progress-wrap">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width:10%;"></div>
+                </div>
+                <div class="progress-text" id="progress-text">1 de 10</div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-cat" id="q-cat">IoT</div>
+                <div class="question-text" id="q-text">Cargando pregunta...</div>
+            </div>
+
+            <div class="options-grid" id="options-grid"></div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <button class="next-btn" id="next-btn" onclick="nextQuestion()">
+                Siguiente pregunta →
+            </button>
+        </div>
+
+        <div id="result-screen">
+            <div class="result-card">
+                <div class="result-emoji" id="result-emoji">🏆</div>
+                <div class="result-title" id="result-title">¡Excelente!</div>
+                <div class="result-score" id="result-score">0 / 10</div>
+                <p class="result-msg" id="result-msg">Has completado el quiz de AgroTech.</p>
+                <button class="restart-btn" onclick="restartGame()">Jugar de nuevo</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                cat: "IoT",
+                q: "¿Qué significa IoT?",
+                opts: ["Internet of Things", "Integrated Output Technology", "Input/Output Terminal", "Internet of Tools"],
+                ans: 0
+            },
+            {
+                cat: "Sensores",
+                q: "¿Qué parámetros mide el sensor BME280?",
+                opts: ["Solo temperatura", "Temperatura, Humedad y Presión", "pH y conductividad", "Luz y temperatura"],
+                ans: 1
+            },
+            {
+                cat: "ESP32",
+                q: "¿Cuántos núcleos de procesamiento tiene el ESP32?",
+                opts: ["1 núcleo", "2 núcleos", "4 núcleos", "8 núcleos"],
+                ans: 1
+            },
+            {
+                cat: "Digital Twin",
+                q: "¿Qué es un Digital Twin (Gemelo Digital)?",
+                opts: ["Un robot físico", "Una réplica virtual de un objeto o sistema real", "Un tipo de sensor", "Un lenguaje de programación"],
+                ans: 1
+            },
+            {
+                cat: "Protocolo",
+                q: "¿Qué protocolo de comunicación usa el sensor DS18B20?",
+                opts: ["I²C", "SPI", "1-Wire", "UART"],
+                ans: 2
+            },
+            {
+                cat: "Agricultura",
+                q: "¿Qué mide el sensor RS485 7-en-1 en el suelo?",
+                opts: ["Solo temperatura", "Humedad, Temperatura, EC, pH y NPK", "Solo pH", "Luz y humedad"],
+                ans: 1
+            },
+            {
+                cat: "Redes",
+                q: "¿Qué es MQTT?",
+                opts: ["Un tipo de sensor", "Un protocolo de mensajería ligero para IoT", "Un lenguaje de programación", "Un motor de base de datos"],
+                ans: 1
+            },
+            {
+                cat: "Sensores",
+                q: "¿Qué mide el sensor BH1750?",
+                opts: ["Temperatura", "Presión atmosférica", "Intensidad lumínica en Lux", "Humedad del suelo"],
+                ans: 2
+            },
+            {
+                cat: "Conectividad",
+                q: "¿Cuál es la función del módulo MAX3485 en el proyecto?",
+                opts: ["Medir temperatura", "Transceptor RS485 para comunicación industrial", "Controlar motores", "Almacenar datos"],
+                ans: 1
+            },
+            {
+                cat: "IA",
+                q: "¿Qué ventaja ofrece la Inteligencia Artificial en la agricultura de precisión?",
+                opts: ["Aumenta el consumo de agua", "Permite predicciones y decisiones basadas en datos", "Elimina la necesidad de sensores", "Solo sirve para robots"],
+                ans: 1
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+        let streak = 0;
+        let answered = false;
+
+        function loadQuestion() {
+            const q = questions[currentQ];
+            document.getElementById('q-cat').textContent = q.cat;
+            document.getElementById('q-text').textContent = q.q;
+            document.getElementById('q-counter').textContent = `${currentQ+1} / ${questions.length}`;
+            document.getElementById('progress-fill').style.width = `${((currentQ+1)/questions.length)*100}%`;
+            document.getElementById('progress-text').textContent = `${currentQ+1} de ${questions.length}`;
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'none';
+            answered = false;
+
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = '';
+            q.opts.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = opt;
+                btn.onclick = () => selectAnswer(i, btn);
+                grid.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(idx, btn) {
+            if (answered) return;
+            answered = true;
+            const q = questions[currentQ];
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.disabled = true);
+
+            const fb = document.getElementById('feedback');
+            if (idx === q.ans) {
+                btn.classList.add('correct');
+                score += 10 + (streak * 2);
+                streak++;
+                fb.textContent = `✓ ¡Correcto! ${streak > 1 ? `Racha x${streak} 🔥` : ''}`;
+                fb.className = 'feedback correct';
+            } else {
+                btn.classList.add('wrong');
+                allBtns[q.ans].classList.add('correct');
+                streak = 0;
+                fb.textContent = `✗ Incorrecto. La respuesta correcta era: "${q.opts[q.ans]}"`;
+                fb.className = 'feedback wrong';
+            }
+            fb.style.display = 'block';
+            document.getElementById('score').textContent = score;
+            document.getElementById('streak').textContent = `${streak} 🔥`;
+            document.getElementById('next-btn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if (currentQ >= questions.length) {
+                showResult();
+            } else {
+                loadQuestion();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('game-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'block';
+            const pct = score / (questions.length * 10);
+            let emoji, title, msg;
+            if (pct >= 0.9) { emoji = '🏆'; title = '¡Experto AgroTech!'; msg = 'Dominas los conceptos de IoT y agricultura inteligente.'; }
+            else if (pct >= 0.7) { emoji = '🌟'; title = '¡Muy bien!'; msg = 'Tienes un gran conocimiento del proyecto.'; }
+            else if (pct >= 0.5) { emoji = '👍'; title = '¡Bien hecho!'; msg = 'Vas por buen camino. ¡Sigue aprendiendo!'; }
+            else { emoji = '🌱'; title = '¡Sigue practicando!'; msg = 'Revisa los contenidos del proyecto e inténtalo de nuevo.'; }
+            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('result-title').textContent = title;
+            document.getElementById('result-score').textContent = `${score} pts`;
+            document.getElementById('result-msg').textContent = msg;
+        }
+
+        function restartGame() {
+            currentQ = 0; score = 0; streak = 0;
+            document.getElementById('score').textContent = '0';
+            document.getElementById('streak').textContent = '0 🔥';
+            document.getElementById('game-screen').style.display = 'block';
+            document.getElementById('result-screen').style.display = 'none';
+            loadQuestion();
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>

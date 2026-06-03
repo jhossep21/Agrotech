@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colores - AgroTech Innovate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border: rgba(255,255,255,0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(rgba(15,23,42,0.88), rgba(15,23,42,0.88)), url('logo/fondo.avif');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            color: var(--text-main); line-height: 1.7; padding: 50px 24px 60px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 {
+            font-size: 2.8rem; font-weight: 800; text-align: center;
+            background: linear-gradient(to right, #818cf8, #34d399);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        .subtitle { text-align: center; color: var(--text-dim); margin-bottom: 50px; }
+        .card {
+            background: var(--card-bg); backdrop-filter: blur(16px);
+            border: 1px solid var(--border); border-radius: 20px; padding: 32px; margin-bottom: 24px;
+        }
+        .section-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 24px; color: var(--text-main); }
+
+        /* Color palette */
+        .palette-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; }
+        .color-swatch {
+            border-radius: 16px; overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .color-swatch:hover { transform: translateY(-6px); }
+        .swatch-color { height: 100px; }
+        .swatch-info { padding: 14px; background: rgba(15,23,42,0.8); }
+        .swatch-name { font-size: 0.88rem; font-weight: 600; color: var(--text-main); margin-bottom: 4px; }
+        .swatch-hex { font-size: 0.75rem; color: var(--text-dim); font-family: monospace; }
+        .swatch-use { font-size: 0.7rem; color: var(--text-dim); margin-top: 4px; }
+
+        /* Typography preview */
+        .typo-row {
+            display: flex; align-items: baseline; gap: 20px; padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .typo-row:last-child { border-bottom: none; }
+        .typo-label { font-size: 0.72rem; color: var(--text-dim); width: 100px; flex-shrink: 0; text-transform: uppercase; letter-spacing: 0.8px; }
+        .typo-sample { color: var(--text-main); }
+
+        /* Gradient showcase */
+        .grad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+        .grad-item { border-radius: 14px; height: 80px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 600; color: white; }
+
+        .copy-feedback { display: none; position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: rgba(34,197,94,0.9); color: white; padding: 10px 20px; border-radius: 100px; font-size: 0.85rem; font-weight: 600; z-index: 999; }
+    </style>
+    <script>
+        if (window.top === window.self) {
+            window.location.href = 'index.html?page=' + window.location.pathname.split('/').pop();
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Paleta de Colores</h1>
+        <p class="subtitle">Identidad visual del proyecto AgroTech Innovate. Haz clic en un color para copiar su código HEX.</p>
+
+        <div class="card">
+            <div class="section-title">Colores Primarios</div>
+            <div class="palette-grid">
+                <div class="color-swatch" onclick="copyHex('#6366f1')">
+                    <div class="swatch-color" style="background:#6366f1;"></div>
+                    <div class="swatch-info">
+                        <div class="swatch-name">Indigo Principal</div>
+                        <div class="swatch-hex">#6366f1</div>
+                        <div class="swatch-use">Navegación, botones</div>
+                    </div>
+                </div>
+                <div class="color-swatch" onclick="copyHex('#818cf8')">
+                    <div class="swatch-color" style="background:#818cf8;"></div>
+                    <div class="swatch-info">
+                        <div class="swatch-name">Indigo Claro</div>
+                        <div class="swatch-hex">#818cf8</div>
+                        <div class="swatch-use">Títulos, gradientes</div>
+                    </div>
+                </div>
+                <div class="color-swatch" onclick="copyHex('#22c55e')">
+                    <div class="swatch-color" style="background:#22c55e;"></div>
+                    <div class="swatch-info">
+                        <div class="swatch-name">Verde Agrícola</div>
+                        <div class="swatch-hex">#22c55e</div>
+                        <div class="swatch-use">Acento, éxito</div>
+                    </div>
+                </div>
+                <div class="color-swatch" onclick="copyHex('#34d399')">
+                    <div class="swatch-color" style="background:#34d399;"></div>
+                    <div class="swatch-info">
+                        <div class="swatch-name">Esmeralda</div>
+                        <div class="swatch-hex">#34d399</div>
+                        <div class="swatch-use">Gradientes, datos</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="section-title">Colores de Fondo</div>
+            <div class="palette-grid">
+                <div class="color-swatch" onclick="copyHex('#0f172a')">
+                    <div class="swatch-color" style="background:#0f172a; border: 1px solid rgba(255,255,255,0.1);"></div>
+                    <div class="swatch-info">
+                        <div class="swatch-name">Fondo Principal</div>
+                        <div class="swatch-hex">#0f172a</div>
+                        <div class="swatch-use">Background base</div>
+                    </div>
+                </div>
+                <div class="color-swatch" onclick="copyHex('#1e293b')">
+                    <div class="swatch-color" style="background:#1e293b;"></div>
+                    <div class="swatch-info">
+                        <div class="swatch-name">Fondo Tarjeta</div>
+                        <div class="swatch-hex">#1e293b</div>
+                        <div class="swatch-use">Cards, paneles</div>
+                    </div>
+                </div>
+                <div class="color-swatch" onclick="copyHex('#f8fafc')">
+                    <div class="swatch-color" style="background:#f8fafc;"></div>
+                    <div class="swatch-info">
+                        <div class="swatch-name">Texto Principal</div>
+                        <div class="swatch-hex">#f8fafc</div>
+                        <div class="swatch-use">Texto primario</div>
+                    </div>
+                </div>
+                <div class="color-swatch" onclick="copyHex('#94a3b8')">
+                    <div class="swatch-color" style="background:#94a3b8;"></div>
+                    <div class="swatch-info">
+                        <div class="swatch-name">Texto Secundario</div>
+                        <div class="swatch-hex">#94a3b8</div>
+                        <div class="swatch-use">Subtítulos, descripciones</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="section-title">Gradientes del Proyecto</div>
+            <div class="grad-grid">
+                <div class="grad-item" style="background: linear-gradient(to right, #818cf8, #34d399);">Títulos Principales</div>
+                <div class="grad-item" style="background: linear-gradient(135deg, #6366f1, #a855f7);">Sidebar & Nav</div>
+                <div class="grad-item" style="background: linear-gradient(135deg, #0f172a, #1e293b);">Fondo Oscuro</div>
+                <div class="grad-item" style="background: linear-gradient(to right, #22c55e, #06b6d4);">Datos & Sensores</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="copy-feedback" id="copyFeedback">✓ Color copiado</div>
+
+    <script>
+        function copyHex(hex) {
+            navigator.clipboard.writeText(hex).then(() => {
+                const fb = document.getElementById('copyFeedback');
+                fb.style.display = 'block';
+                setTimeout(() => fb.style.display = 'none', 1800);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            
+            color: white;
+            padding: 20px;
+            margin: 0;
+        
+    background-image: url('logo/fondo.avif');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;}
+        h2 {
+            font-size: 1.2rem;
+            border-bottom: 1px solid #7f8c8d;
+            padding-bottom: 10px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            margin: 10px 0;
+        }
+        a {
+            color: #ecf0f1;
+            text-decoration: none;
+            display: block;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        a:hover {
+            background-color: #34495e;
+            color: #3498db;
+        }
+    </style>
+
+<script>
+    if (window.top === window.self) {
+        window.location.href = 'index.html?page=' + window.location.pathname.split('/').pop();
+    }
+</script>
+</head>
+<body>
+    <h2>Menú</h2>
+    <ul>
+        <li><a href="dashboard.html" target="contentFrame">Dashboard</a></li>
+        <li><a href="Contenidos.html" target="contentFrame">Contenidos</a></li>
+        <li><a href="Sensores.html" target="contentFrame">Sensores</a></li>
+        <li><a href="Circuito.html" target="contentFrame">Circuito</a></li>
+        <li><a href="Programa_ESP32.html" target="contentFrame">Programa ESP32</a></li>
+        <li><a href="Base_datos.html" target="contentFrame">Base de Datos</a></li>
+        <li><a href="Graficos.html" target="contentFrame">Gráficos</a></li>
+        <li><a href="Servidor_LAN.html" target="contentFrame">Servidor LAN</a></li>
+        <li><a href="Servidor_WAN.html" target="contentFrame">Servidor WAN</a></li>
+        <li><a href="Prototipo_3D.html" target="contentFrame">Prototipo 3D</a></li>
+        <li><a href="Prototipo_real.html" target="contentFrame">Prototipo Real</a></li>
+        <li><a href="Digital_Twin.html" target="contentFrame">Digital Twin</a></li>
+        <li><a href="Autores.html" target="contentFrame">Autores</a></li>
+        <li><a href="Evidencias.html" target="contentFrame">Evidencias</a></li>
+        <li><a href="Proyecto.html" target="contentFrame">Proyecto</a></li>
+        <li><a href="Logo.html" target="contentFrame">Logo</a></li>
+        <li><a href="Lema.html" target="contentFrame">Lema</a></li>
+        <li><a href="Colores.html" target="contentFrame">Colores</a></li>
+        <li><a href="python.html" target="contentFrame" style="color: #f39c12; font-weight: bold;">Python (Backend)</a></li>
+        <li><a href="game.html" target="contentFrame">Juego</a></li>
+    </ul>
+</body>
+</html>

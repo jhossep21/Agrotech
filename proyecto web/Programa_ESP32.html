@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa ESP32 - AgroTech Innovate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --code-bg: #0d1117;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border: rgba(255,255,255,0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(rgba(15,23,42,0.88), rgba(15,23,42,0.88)), url('logo/fondo.avif');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            color: var(--text-main); line-height: 1.7; padding: 50px 24px 60px;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 {
+            font-size: 2.8rem; font-weight: 800; text-align: center;
+            background: linear-gradient(to right, #818cf8, #34d399);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        .subtitle { text-align: center; color: var(--text-dim); margin-bottom: 50px; }
+        .card {
+            background: var(--card-bg); backdrop-filter: blur(16px);
+            border: 1px solid var(--border); border-radius: 20px; padding: 32px; margin-bottom: 24px;
+        }
+        .section-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; color: var(--text-main); }
+        p { color: var(--text-dim); font-size: 0.97rem; margin-bottom: 12px; }
+
+        /* Code block */
+        .code-block {
+            background: var(--code-bg);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 14px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .code-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 18px;
+            background: rgba(255,255,255,0.03);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .code-lang { font-size: 0.75rem; color: var(--text-dim); font-family: 'JetBrains Mono', monospace; }
+        .copy-btn {
+            font-size: 0.75rem; color: var(--text-dim); background: none; border: none;
+            cursor: pointer; padding: 4px 10px; border-radius: 6px;
+            transition: all 0.2s; font-family: 'Inter', sans-serif;
+        }
+        .copy-btn:hover { background: rgba(255,255,255,0.08); color: var(--text-main); }
+        pre {
+            padding: 20px 22px;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            line-height: 1.7;
+            color: #e2e8f0;
+        }
+        .kw { color: #c084fc; }
+        .fn { color: #60a5fa; }
+        .str { color: #34d399; }
+        .cm { color: #475569; font-style: italic; }
+        .num { color: #fb923c; }
+        .type { color: #fbbf24; }
+
+        .libs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+        .lib-item {
+            background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.15);
+            border-radius: 12px; padding: 16px;
+        }
+        .lib-name { font-size: 0.9rem; font-weight: 600; color: #a5b4fc; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+        .lib-desc { font-size: 0.78rem; color: var(--text-dim); }
+    </style>
+    <script>
+        if (window.top === window.self) {
+            window.location.href = 'index.html?page=' + window.location.pathname.split('/').pop();
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Programa ESP32</h1>
+        <p class="subtitle">Firmware desarrollado en Arduino IDE para la adquisición y transmisión de datos de sensores.</p>
+
+        <div class="card">
+            <div class="section-title">Librerías Utilizadas</div>
+            <div class="libs-grid">
+                <div class="lib-item">
+                    <div class="lib-name">Adafruit_BME280</div>
+                    <div class="lib-desc">Temperatura, Humedad y Presión</div>
+                </div>
+                <div class="lib-item">
+                    <div class="lib-name">BH1750</div>
+                    <div class="lib-desc">Sensor de luminosidad I²C</div>
+                </div>
+                <div class="lib-item">
+                    <div class="lib-name">OneWire + DallasTemp</div>
+                    <div class="lib-desc">Sensor DS18B20 1-Wire</div>
+                </div>
+                <div class="lib-item">
+                    <div class="lib-name">WiFi.h</div>
+                    <div class="lib-desc">Conectividad WiFi del ESP32</div>
+                </div>
+                <div class="lib-item">
+                    <div class="lib-name">PubSubClient</div>
+                    <div class="lib-desc">Protocolo MQTT</div>
+                </div>
+                <div class="lib-item">
+                    <div class="lib-name">ArduinoJson</div>
+                    <div class="lib-desc">Serialización de datos JSON</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="section-title">Código Principal (Fragmento)</div>
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-lang">C++ / Arduino</span>
+                    <button class="copy-btn" onclick="copyCode()">Copiar</button>
+                </div>
+                <pre id="code-content"><span class="cm">// AgroTech Innovate — Firmware ESP32</span>
+<span class="cm">// Monitoreo ambiental y de suelo con envío MQTT</span>
+
+<span class="kw">#include</span> <span class="str">&lt;WiFi.h&gt;</span>
+<span class="kw">#include</span> <span class="str">&lt;PubSubClient.h&gt;</span>
+<span class="kw">#include</span> <span class="str">&lt;Adafruit_BME280.h&gt;</span>
+<span class="kw">#include</span> <span class="str">&lt;BH1750.h&gt;</span>
+<span class="kw">#include</span> <span class="str">&lt;OneWire.h&gt;</span>
+<span class="kw">#include</span> <span class="str">&lt;DallasTemperature.h&gt;</span>
+<span class="kw">#include</span> <span class="str">&lt;ArduinoJson.h&gt;</span>
+
+<span class="cm">// ── Configuración WiFi y MQTT ──</span>
+<span class="kw">const char*</span> ssid     = <span class="str">"AgroTech_Red"</span>;
+<span class="kw">const char*</span> password = <span class="str">"agrotech2026"</span>;
+<span class="kw">const char*</span> mqtt_server = <span class="str">"192.168.1.100"</span>;
+
+<span class="cm">// ── Pines ──</span>
+<span class="kw">#define</span> ONE_WIRE_BUS <span class="num">4</span>
+<span class="kw">#define</span> RS485_TX <span class="num">17</span>
+<span class="kw">#define</span> RS485_RX <span class="num">16</span>
+
+<span class="type">Adafruit_BME280</span> bme;
+<span class="type">BH1750</span> lightMeter;
+<span class="type">OneWire</span> oneWire(ONE_WIRE_BUS);
+<span class="type">DallasTemperature</span> ds18b20(&amp;oneWire);
+<span class="type">WiFiClient</span> espClient;
+<span class="type">PubSubClient</span> client(espClient);
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  Serial.<span class="fn">begin</span>(<span class="num">115200</span>);
+  Wire.<span class="fn">begin</span>();
+  bme.<span class="fn">begin</span>(<span class="num">0x76</span>);
+  lightMeter.<span class="fn">begin</span>();
+  ds18b20.<span class="fn">begin</span>();
+  Serial2.<span class="fn">begin</span>(<span class="num">9600</span>, SERIAL_8N1, RS485_RX, RS485_TX);
+  
+  <span class="fn">connectWiFi</span>();
+  client.<span class="fn">setServer</span>(mqtt_server, <span class="num">1883</span>);
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">if</span> (!client.<span class="fn">connected</span>()) <span class="fn">reconnectMQTT</span>();
+  client.<span class="fn">loop</span>();
+
+  <span class="type">StaticJsonDocument</span>&lt;<span class="num">256</span>&gt; doc;
+  doc[<span class="str">"temperatura"</span>] = bme.<span class="fn">readTemperature</span>();
+  doc[<span class="str">"humedad"</span>]     = bme.<span class="fn">readHumidity</span>();
+  doc[<span class="str">"presion"</span>]     = bme.<span class="fn">readPressure</span>() / <span class="num">100.0F</span>;
+  doc[<span class="str">"luz"</span>]         = lightMeter.<span class="fn">readLightLevel</span>();
+  
+  ds18b20.<span class="fn">requestTemperatures</span>();
+  doc[<span class="str">"temp_suelo"</span>]  = ds18b20.<span class="fn">getTempCByIndex</span>(<span class="num">0</span>);
+
+  <span class="type">char</span> payload[<span class="num">256</span>];
+  <span class="fn">serializeJson</span>(doc, payload);
+  client.<span class="fn">publish</span>(<span class="str">"agrotech/sensores"</span>, payload);
+
+  <span class="fn">delay</span>(<span class="num">5000</span>); <span class="cm">// Envío cada 5 segundos</span>
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="section-title">Flujo de Datos</div>
+            <p>El ESP32 lee los sensores cada 5 segundos, serializa los datos en formato JSON y los publica en un broker MQTT local. Node-RED se suscribe a los tópicos, procesa los datos y los almacena en una base de datos MySQL. Los gráficos se actualizan en tiempo real a través de la interfaz web.</p>
+        </div>
+    </div>
+
+    <script>
+        function copyCode() {
+            const code = document.getElementById('code-content').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = '✓ Copiado';
+                setTimeout(() => btn.textContent = 'Copiar', 2000);
+            });
+        }
+    </script>
+</body>
+</html>

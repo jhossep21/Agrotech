@@ -1,0 +1,275 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Twin - Innovación y Precisión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #FF5A5F;
+            --bg-dark: #000000;
+            --text-main: #FFFFFF;
+            --text-dim: #A0A0A0;
+            --card-bg: #121212;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)),
+                url('logo/fondo.avif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        .accent-line {
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 40px auto;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 120px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--card-bg);
+            padding: 48px;
+            border-radius: 12px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .card .icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--text-dim);
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        /* Applications List */
+        .apps-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .apps-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-dim);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .apps-list li span {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Call to Action */
+        .cta-box {
+            background-color: var(--accent);
+            padding: 60px;
+            border-radius: 12px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-box h2 {
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background-color: white;
+            color: black;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 100px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            margin-top: 30px;
+        }
+
+        .btn:hover {
+            background-color: var(--bg-dark);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .container { padding: 40px 20px; }
+        }
+    </style>
+
+<script>
+    if (window.top === window.self) {
+        window.location.href = 'index.html?page=' + window.location.pathname.split('/').pop();
+    }
+</script>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <h1>Digital Twin</h1>
+            <p>La convergencia definitiva entre la realidad física y la inteligencia virtual.</p>
+            <div class="accent-line"></div>
+        </header>
+
+        <!-- Definition Section -->
+        <section>
+            <div class="grid">
+                <div class="card" style="grid-column: span 2;">
+                    <div class="icon">🔍</div>
+                    <h3>¿Qué es un Digital Twin?</h3>
+                    <p>Un gemelo digital es una representación virtual dinámica de un objeto, sistema o proceso físico que refleja su contraparte en tiempo real. Integrando datos de sensores e IoT, permite simular, analizar y optimizar el rendimiento a lo largo de todo su ciclo de vida.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">⚙️</div>
+                    <h3>Componentes Clave</h3>
+                    <ul class="apps-list">
+                        <li>Activo Físico <span>IoT</span></li>
+                        <li>Modelo Digital <span>AI</span></li>
+                        <li>Integración <span>Real-time</span></li>
+                        <li>Analítica <span>Predictiva</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section>
+            <h2>Beneficios Estratégicos</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="icon">📉</div>
+                    <h3>Costos Reducidos</h3>
+                    <p>Identificación temprana de ineficiencias y optimización masiva de recursos operativos.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">🛠️</div>
+                    <h3>Mantenimiento Predictivo</h3>
+                    <p>Anticipación de fallos antes de que ocurran, eliminando tiempos de inactividad no planificados.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">💡</div>
+                    <h3>Innovación Acelerada</h3>
+                    <p>Pruebas exhaustivas en entornos virtuales antes de la producción física en el mundo real.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Industries Section -->
+        <section>
+            <h2>Aplicaciones Industriales</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Manufactura</h3>
+                    <p>Optimización de líneas de producción y prototipado virtual de alta fidelidad.</p>
+                </div>
+                <div class="card">
+                    <h3>Energía</h3>
+                    <p>Monitoreo de redes inteligentes, parques eólicos e infraestructura crítica.</p>
+                </div>
+                <div class="card">
+                    <h3>Smart Cities</h3>
+                    <p>Planificación urbana, gestión de tráfico y sostenibilidad ambiental basada en datos.</p>
+                </div>
+                <div class="card">
+                    <h3>Salud</h3>
+                    <p>Modelado personalizado de pacientes y optimización de operaciones hospitalarias.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Future Trends -->
+        <section>
+            <div class="cta-box">
+                <h2>El Futuro de la Replicación</h2>
+                <p>Gemelos inteligentes que se auto-actualizan, integración total con Edge Computing y Realidad Aumentada para una interacción humano-máquina sin fisuras.</p>
+                <a href="#" class="btn">Explorar Tecnología</a>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidencias - AgroTech Innovate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.88)), url('logo/fondo.avif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 50px 24px 60px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            text-align: center;
+            background: linear-gradient(to right, #818cf8, #34d399);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-dim);
+            margin-bottom: 50px;
+        }
+
+        /* Filter tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text-dim);
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover,
+        .tab-btn.active {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: rgba(99, 102, 241, 0.3);
+            color: #a5b4fc;
+        }
+
+        /* Gallery grid */
+        .gallery {
+            columns: 3;
+            gap: 16px;
+        }
+
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 16px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-overlay span {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        /* Placeholder cards for missing images */
+        .placeholder-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px 20px;
+            text-align: center;
+            break-inside: avoid;
+            margin-bottom: 16px;
+        }
+
+        .placeholder-card .ph-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+
+        .placeholder-card .ph-text {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        /* Lightbox */
+        #lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+
+        #lightbox.active {
+            display: flex;
+        }
+
+        #lightbox img {
+            max-width: 90vw;
+            max-height: 85vh;
+            border-radius: 12px;
+            object-fit: contain;
+        }
+
+        #lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            background: none;
+            border: none;
+            line-height: 1;
+        }
+
+        @media (max-width: 768px) {
+            .gallery {
+                columns: 2;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery {
+                columns: 1;
+            }
+        }
+    </style>
+    <script>
+        if (window.top === window.self) {
+            window.location.href = 'index.html?page=' + window.location.pathname.split('/').pop();
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Evidencias del Proyecto</h1>
+        <p class="subtitle">Registro fotográfico y documental del proceso de desarrollo de AgroTech Innovate.</p>
+
+        <div class="filter-tabs">
+            <button class="tab-btn active" onclick="filterGallery('all', this)">Todas</button>
+            <button class="tab-btn" onclick="filterGallery('hardware', this)">Hardware</button>
+            <button class="tab-btn" onclick="filterGallery('software', this)">Software</button>
+            <button class="tab-btn" onclick="filterGallery('proceso', this)">Proceso</button>
+        </div>
+
+        <div class="gallery" id="gallery">
+            <!-- Imágenes reales del proyecto -->
+
+            <div class="gallery-item" data-cat="hardware" onclick="openLightbox('assets/ESP.jpg')">
+                <img src="assets/ESP.jpg" alt="ESP32">
+                <div class="gallery-overlay"><span>ESP32</span></div>
+            </div>
+            <div class="gallery-item" data-cat="hardware" onclick="openLightbox('assets/bme280.png')">
+                <img src="assets/bme280.png" alt="BME280">
+                <div class="gallery-overlay"><span>Sensor BME280</span></div>
+            </div>
+            <div class="gallery-item" data-cat="hardware" onclick="openLightbox('assets/ds18b20.png')">
+                <img src="assets/ds18b20.png" alt="DS18B20">
+                <div class="gallery-overlay"><span>Sensor DS18B20</span></div>
+            </div>
+            <div class="gallery-item" data-cat="hardware" onclick="openLightbox('assets/rs.jpg')">
+                <img src="assets/rs.jpg" alt="RS485 7en1">
+                <div class="gallery-overlay"><span>RS485 7-en-1</span></div>
+            </div>
+            <div class="gallery-item" data-cat="hardware" onclick="openLightbox('assets/bh.jpg')">
+                <img src="assets/bh.jpg" alt="BH1750">
+                <div class="gallery-overlay"><span>Sensor BH1750</span></div>
+            </div>
+            <div class="gallery-item" data-cat="software" onclick="openLightbox('assets/digital_twin.png')">
+                <img src="assets/digital_twin.png" alt="Digital Twin">
+                <div class="gallery-overlay"><span>Digital Twin</span></div>
+            </div>
+            <div class="gallery-item" data-cat="software" onclick="openLightbox('assets/iot.png')">
+                <img src="assets/iot.png" alt="IoT">
+                <div class="gallery-overlay"><span>Sistema IoT</span></div>
+            </div>
+            <div class="gallery-item" data-cat="software" onclick="openLightbox('assets/ai.png')">
+                <img src="assets/ai.png" alt="AI">
+                <div class="gallery-overlay"><span>Inteligencia Artificial</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox">
+        <button id="lightbox-close" onclick="closeLightbox()">×</button>
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <script>
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.add('active');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+        document.getElementById('lightbox').addEventListener('click', function (e) {
+            if (e.target === this) closeLightbox();
+        });
+
+        function filterGallery(cat, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                if (cat === 'all' || item.dataset.cat === cat) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

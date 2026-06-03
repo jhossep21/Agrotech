@@ -1,0 +1,318 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensores - Proyecto AgroTech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #FF5A5F;
+            --bg-dark: #000000;
+            --text-main: #FFFFFF;
+            --text-dim: #A0A0A0;
+            --card-bg: #121212;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)),
+                url('logo/fondo.avif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 60px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+        }
+
+        .accent-line {
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            margin: 0 auto;
+        }
+
+        .sensor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .sensor-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sensor-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Image Display */
+        .image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            background: #1a1a1a;
+        }
+
+        .sensor-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .sensor-card:hover .sensor-img {
+            transform: scale(1.15);
+            filter: brightness(0.6);
+        }
+
+        /* Hover Overlay for Name */
+        .name-overlay {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            text-align: center;
+            transition: var(--transition);
+            opacity: 0;
+        }
+
+        .sensor-card:hover .name-overlay {
+            bottom: 0;
+            opacity: 1;
+        }
+
+        .name-overlay h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        /* Content Section */
+        .sensor-info {
+            padding: 30px;
+            flex-grow: 1;
+        }
+
+        .sensor-info h4 {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .sensor-info p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .purpose-tag {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 6px 12px;
+            background: rgba(255, 90, 95, 0.1);
+            color: var(--accent);
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Fallback for generated images */
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+
+            .sensor-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <script>
+        if (window.top === window.self) {
+            window.location.href = 'index.html?page=' + window.location.pathname.split('/').pop();
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Ecosistema de Sensores</h1>
+            <p style="color: var(--text-dim); font-weight: 300; margin-top: 10px;">Monitoreo de precisión y control
+                inteligente para la agricultura moderna.</p>
+            <div class="accent-line" style="margin-top: 25px;"></div>
+        </header>
+
+        <div class="sensor-grid">
+            <!-- BME280 -->
+            <div class="sensor-card">
+                <div class="image-wrapper">
+                    <img src="assets/bme280.png" alt="BME280" class="sensor-img">
+                    <div class="name-overlay">
+                        <h3>BME280</h3>
+                    </div>
+                </div>
+                <div class="sensor-info">
+                    <h4>Clima y Ambiente</h4>
+                    <p>Sensor de alta precisión capaz de medir presión atmosférica, temperatura y humedad relativa en un
+                        solo módulo compacto.</p>
+                    <div class="purpose-tag">Estaciones Meteorológicas</div>
+                </div>
+            </div>
+
+            <!-- DS18B20 -->
+            <div class="sensor-card">
+                <div class="image-wrapper">
+                    <img src="assets/ds18b20.png" alt="DS18B20" class="sensor-img">
+                    <div class="name-overlay">
+                        <h3>DS18B20</h3>
+                    </div>
+                </div>
+                <div class="sensor-info">
+                    <h4>Temperatura Digital</h4>
+                    <p>Sensor de temperatura de precisión con interfaz de 1 cable. Su diseño sumergible lo hace ideal
+                        para líquidos o suelos húmedos.</p>
+                    <div class="purpose-tag">Monitoreo de Líquidos</div>
+                </div>
+            </div>
+
+            <!-- MAX3485 -->
+            <div class="sensor-card">
+                <div class="image-wrapper">
+                    <img src="assets/max.jpg" alt="MAX3485" class="sensor-img">
+                    <div class="name-overlay">
+                        <h3>MAX3485</h3>
+                    </div>
+                </div>
+                <div class="sensor-info">
+                    <h4>Transceptor RS485</h4>
+                    <p>Módulo de comunicación industrial que permite la transmisión de datos a largas distancias y en
+                        entornos con alto ruido eléctrico.</p>
+                    <div class="purpose-tag">Comunicación de Datos</div>
+                </div>
+            </div>
+
+            <!-- RS485 7 EN 1 -->
+            <div class="sensor-card">
+                <div class="image-wrapper">
+                    <img src="assets/rs.jpg" alt="RS485 7 en 1" class="sensor-img">
+                    <div class="name-overlay">
+                        <h3>RS485 7 en 1</h3>
+                    </div>
+                </div>
+                <div class="sensor-info">
+                    <h4>Análisis de Suelo</h4>
+                    <p>Sensor industrial de alta gama que mide simultáneamente humedad, temperatura, EC, pH, Nitrógeno,
+                        Fósforo y Potasio (NPK).</p>
+                    <div class="purpose-tag">Agricultura de Precisión</div>
+                </div>
+            </div>
+
+            <!-- BH1750 -->
+            <div class="sensor-card">
+                <div class="image-wrapper">
+                    <img src="assets/bh.jpg" alt="BH1750" class="sensor-img">
+                    <div class="name-overlay">
+                        <h3>BH1750</h3>
+                    </div>
+                </div>
+                <div class="sensor-info">
+                    <h4>Intensidad Lumínica</h4>
+                    <p>Sensor de luz ambiental digital con salida en Lux. Monitoriza la luminosidad real para optimizar
+                        ciclos de crecimiento térmico y fotosíntesis.</p>
+                    <div class="purpose-tag">Control de Iluminación</div>
+                </div>
+            </div>
+
+            <!-- SENSOR DE LLUVIA -->
+            <div class="sensor-card">
+                <div class="image-wrapper">
+                    <img src="assets/ll.png" alt="Lluvia" class="sensor-img">
+                    <div class="name-overlay">
+                        <h3>Lluvia</h3>
+                    </div>
+                </div>
+                <div class="sensor-info">
+                    <h4>Detección de Agua</h4>
+                    <p>Módulo con recubrimiento de níquel que detecta la presencia de gotas de agua sobre su superficie
+                        en tiempo real.</p>
+                    <div class="purpose-tag">Sistemas de Riego</div>
+                </div>
+            </div>
+
+            <!-- ESP32 -->
+            <div class="sensor-card">
+                <div class="image-wrapper">
+                    <img src="assets/ESP.jpg" alt="ESP32" class="sensor-img">
+                    <div class="name-overlay">
+                        <h3>ESP32</h3>
+                    </div>
+                </div>
+                <div class="sensor-info">
+                    <h4>Microcontrolador</h4>
+                    <p>El núcleo del sistema. Procesador de doble núcleo con conectividad WiFi y Bluetooth integrados
+                        para el procesamiento y envío de datos.</p>
+                    <div class="purpose-tag">Cerebro del Proyecto</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

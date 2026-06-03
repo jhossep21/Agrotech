@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo - AgroTech Innovate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border: rgba(255,255,255,0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(rgba(15,23,42,0.88), rgba(15,23,42,0.88)), url('logo/fondo.avif');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            color: var(--text-main); min-height: 100vh;
+            display: flex; align-items: center; justify-content: center; padding: 40px 24px;
+        }
+        .container { max-width: 800px; width: 100%; text-align: center; }
+        h1 {
+            font-size: 2.8rem; font-weight: 800;
+            background: linear-gradient(to right, #818cf8, #34d399);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        .subtitle { color: var(--text-dim); margin-bottom: 50px; }
+
+        .logo-showcase {
+            background: var(--card-bg); backdrop-filter: blur(16px);
+            border: 1px solid var(--border); border-radius: 28px; padding: 50px;
+            margin-bottom: 30px; position: relative; overflow: hidden;
+        }
+        .logo-showcase::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(99,102,241,0.08) 0%, transparent 70%);
+        }
+        .logo-showcase img {
+            max-width: 280px; width: 100%; height: auto;
+            filter: drop-shadow(0 20px 40px rgba(99,102,241,0.3));
+            transition: transform 0.4s ease;
+            position: relative; z-index: 1;
+        }
+        .logo-showcase:hover img { transform: scale(1.05) rotate(2deg); }
+
+        .bg-variants {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 30px;
+        }
+        .variant {
+            border-radius: 16px; padding: 24px;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid var(--border);
+        }
+        .variant img { max-width: 100px; width: 100%; height: auto; }
+        .variant.dark  { background: #0f172a; }
+        .variant.light { background: #f8fafc; }
+        .variant.grad  { background: linear-gradient(135deg, #6366f1, #a855f7); }
+
+        .elements-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+        .element-card {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 16px; padding: 22px; text-align: center;
+        }
+        .element-icon { font-size: 2rem; margin-bottom: 10px; }
+        .element-title { font-size: 0.9rem; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
+        .element-desc { font-size: 0.78rem; color: var(--text-dim); }
+
+        @media (max-width: 600px) {
+            .bg-variants { grid-template-columns: 1fr; }
+        }
+    </style>
+    <script>
+        if (window.top === window.self) {
+            window.location.href = 'index.html?page=' + window.location.pathname.split('/').pop();
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Logo del Proyecto</h1>
+        <p class="subtitle">Identidad visual de AgroTech Innovate — Agriculture of Future</p>
+
+        <div class="logo-showcase">
+            <img src="logo/logo.png" alt="AgroTech Innovate Logo">
+        </div>
+
+        <div class="bg-variants">
+            <div class="variant dark">
+                <img src="logo/logo.png" alt="Logo fondo oscuro">
+            </div>
+            <div class="variant light">
+                <img src="logo/logo.png" alt="Logo fondo claro">
+            </div>
+            <div class="variant grad">
+                <img src="logo/logo.png" alt="Logo fondo gradiente">
+            </div>
+        </div>
+
+        <div class="elements-grid">
+            <div class="element-card">
+                <div class="element-icon">🌱</div>
+                <div class="element-title">Hoja con Circuito</div>
+                <div class="element-desc">Representa la fusión entre naturaleza y tecnología digital.</div>
+            </div>
+            <div class="element-card">
+                <div class="element-icon">🌾</div>
+                <div class="element-title">Campo Agrícola</div>
+                <div class="element-desc">Simboliza el entorno agrícola que el proyecto busca optimizar.</div>
+            </div>
+            <div class="element-card">
+                <div class="element-icon">🚁</div>
+                <div class="element-title">Dron de Monitoreo</div>
+                <div class="element-desc">Representa la tecnología avanzada aplicada a la agricultura.</div>
+            </div>
+            <div class="element-card">
+                <div class="element-icon">⚙️</div>
+                <div class="element-title">Engranaje Solar</div>
+                <div class="element-desc">Energía renovable e innovación como pilares del proyecto.</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

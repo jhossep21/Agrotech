@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servidor LAN - AgroTech Innovate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border: rgba(255,255,255,0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(rgba(15,23,42,0.88), rgba(15,23,42,0.88)), url('logo/fondo.avif');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            color: var(--text-main); line-height: 1.7; padding: 50px 24px 60px;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 {
+            font-size: 2.8rem; font-weight: 800; text-align: center;
+            background: linear-gradient(to right, #818cf8, #34d399);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        .subtitle { text-align: center; color: var(--text-dim); margin-bottom: 50px; }
+        .card {
+            background: var(--card-bg); backdrop-filter: blur(16px);
+            border: 1px solid var(--border); border-radius: 20px; padding: 32px; margin-bottom: 24px;
+        }
+        .section-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 18px; color: var(--text-main); }
+        p { color: var(--text-dim); font-size: 0.97rem; margin-bottom: 12px; }
+
+        /* Network diagram */
+        .net-diagram {
+            display: flex; align-items: center; justify-content: center;
+            gap: 0; flex-wrap: wrap; padding: 20px 0;
+        }
+        .net-node {
+            display: flex; flex-direction: column; align-items: center;
+            gap: 8px; padding: 18px 20px;
+            background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2);
+            border-radius: 16px; min-width: 110px; text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .net-node:hover { transform: translateY(-4px); }
+        .net-node .icon { font-size: 2rem; }
+        .net-node .name { font-size: 0.82rem; font-weight: 600; color: var(--text-main); }
+        .net-node .ip { font-size: 0.7rem; color: var(--text-dim); font-family: monospace; }
+        .net-arrow {
+            font-size: 1.4rem; color: var(--text-dim); padding: 0 8px;
+            display: flex; align-items: center;
+        }
+        .protocol-label {
+            font-size: 0.65rem; color: #a5b4fc; text-align: center;
+            display: block; margin-top: 2px;
+        }
+
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+        .service-item {
+            background: rgba(34,197,94,0.06); border: 1px solid rgba(34,197,94,0.15);
+            border-radius: 14px; padding: 20px;
+        }
+        .service-icon { font-size: 1.6rem; margin-bottom: 10px; }
+        .service-name { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-bottom: 4px; }
+        .service-port { font-size: 0.75rem; color: #34d399; font-family: monospace; margin-bottom: 6px; }
+        .service-desc { font-size: 0.8rem; color: var(--text-dim); }
+
+        .status-dot {
+            display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+            background: #22c55e; margin-right: 6px;
+            box-shadow: 0 0 6px rgba(34,197,94,0.6);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+    </style>
+    <script>
+        if (window.top === window.self) {
+            window.location.href = 'index.html?page=' + window.location.pathname.split('/').pop();
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Servidor LAN</h1>
+        <p class="subtitle">Arquitectura de red local para la comunicación entre el ESP32 y el servidor de datos.</p>
+
+        <div class="card">
+            <div class="section-title">Diagrama de Red Local</div>
+            <div class="net-diagram">
+                <div class="net-node">
+                    <div class="icon">📡</div>
+                    <div class="name">ESP32</div>
+                    <div class="ip">192.168.1.50</div>
+                </div>
+                <div class="net-arrow">
+                    →<span class="protocol-label">MQTT<br>1883</span>
+                </div>
+                <div class="net-node">
+                    <div class="icon">🔀</div>
+                    <div class="name">Broker MQTT</div>
+                    <div class="ip">Mosquitto</div>
+                </div>
+                <div class="net-arrow">
+                    →<span class="protocol-label">Sub/Pub</span>
+                </div>
+                <div class="net-node">
+                    <div class="icon">🔄</div>
+                    <div class="name">Node-RED</div>
+                    <div class="ip">:1880</div>
+                </div>
+                <div class="net-arrow">
+                    →<span class="protocol-label">SQL</span>
+                </div>
+                <div class="net-node">
+                    <div class="icon">🗄️</div>
+                    <div class="name">MySQL</div>
+                    <div class="ip">:3306</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="section-title">Servicios del Servidor</div>
+            <div class="service-grid">
+                <div class="service-item">
+                    <div class="service-icon">🦟</div>
+                    <div class="service-name">Mosquitto MQTT</div>
+                    <div class="service-port">Puerto: 1883</div>
+                    <div class="service-desc">Broker de mensajería para la recepción de datos del ESP32.</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">🔄</div>
+                    <div class="service-name">Node-RED</div>
+                    <div class="service-port">Puerto: 1880</div>
+                    <div class="service-desc">Plataforma de flujos para procesar y enrutar los datos hacia la base de datos.</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">🗄️</div>
+                    <div class="service-name">MySQL Server</div>
+                    <div class="service-port">Puerto: 3306</div>
+                    <div class="service-desc">Base de datos relacional para el almacenamiento persistente de lecturas.</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">📊</div>
+                    <div class="service-name">Dashboard Web</div>
+                    <div class="service-port">Puerto: 80 / 443</div>
+                    <div class="service-desc">Interfaz web para visualización de gráficos y estado del sistema en tiempo real.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="section-title">Estado del Servidor</div>
+            <p><span class="status-dot"></span><strong style="color:var(--text-main);">Servidor activo</strong> — Raspberry Pi 4 (4GB RAM) corriendo Ubuntu Server 22.04 LTS como servidor local de la red AgroTech. IP estática asignada: <code style="color:#a5b4fc; font-family:monospace;">192.168.1.100</code>.</p>
+        </div>
+    </div>
+</body>
+</html>
